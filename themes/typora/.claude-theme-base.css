@@ -182,15 +182,21 @@ body {
 
 .md-fences {
     margin: 1.2em 0;
-    padding: 40px 20px 20px;
+    padding: 16px 20px;
     border-radius: var(--rd-lg);
-    overflow: hidden;
+    overflow: visible;
     border: 0.5px solid var(--code-border);
     background-color: var(--code-block-bg-color);
     box-shadow: var(--shadow-soft);
 }
 
-.md-fences[lang]::before {
+.md-fences[lang]:not([lang=""]):not(.md-fences-advanced),
+.md-fences.md-fences-advanced.md-focus[lang]:not([lang=""]) {
+    padding-top: 38px;
+}
+
+.md-fences[lang]:not([lang=""]):not(.md-fences-advanced)::before,
+.md-fences.md-fences-advanced.md-focus[lang]:not([lang=""])::before {
     content: attr(lang);
     position: absolute;
     top: 10px;
@@ -297,8 +303,9 @@ blockquote blockquote {
     left: 0;
     width: 16px !important;
     height: 16px !important;
-    margin-left: -1.2em;
-    margin-top: calc(1em - 10px);
+    line-height: inherit;
+    margin-left: -1.45em;
+    margin-top: calc((1lh - 16px) / 2);
     border: 1.5px solid var(--muted-soft);
     border-radius: 4px;
     background-color: var(--canvas);
@@ -319,40 +326,51 @@ blockquote blockquote {
    8. Table / Image / HR / Footnote / Highlight / kbd
    ============================================================ */
 
-/* Table */
-#write .md-table {
-    margin: 1em 0;
-    overflow-x: auto;
-}
-
-#write table {
-    width: max-content;
-    min-width: 100%;
-    border-collapse: collapse;
+/* Table (scoped away from Typora's in-#write table.md-grid-board resize popover) */
+#write table:not(.md-grid-board) {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
     margin: 0;
     font-size: 0.95em;
-    border-radius: var(--rd-lg);
+    border: 1px solid var(--hairline);
+    border-radius: var(--rd-md);
+    overflow: hidden;
     box-shadow: var(--shadow-soft);
 }
 
-#write table tr {
-    border-top: 1px solid var(--hairline);
+#write table:not(.md-grid-board) tr {
+    border-top: none;
 }
 
-#write table tr th,
-#write table tr td {
-    border: 1px solid var(--hairline);
+#write table:not(.md-grid-board) tr th,
+#write table:not(.md-grid-board) tr td {
+    border: none;
+    border-right: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
     padding: 8px 14px;
     text-align: left;
+    vertical-align: top;
 }
 
-#write table tr th {
+#write table:not(.md-grid-board) tr th:last-child,
+#write table:not(.md-grid-board) tr td:last-child {
+    border-right: none;
+}
+
+#write table:not(.md-grid-board):not(:has(> tfoot)) > tbody > tr:last-child > td,
+#write table:not(.md-grid-board) > tfoot > tr:last-child > td,
+#write table:not(.md-grid-board) > thead:only-child > tr:last-child > th {
+    border-bottom: none;
+}
+
+#write table:not(.md-grid-board) tr th {
     background-color: var(--surface-soft);
     font-weight: 600;
     color: var(--ink);
 }
 
-#write table tr:nth-child(even) td {
+#write table:not(.md-grid-board) tr:nth-child(even) td {
     background-color: var(--hairline-soft);
 }
 
@@ -400,6 +418,7 @@ mark {
 kbd {
     font-family: var(--font-mono);
     font-size: 0.85em;
+    color: var(--ink);
     padding: 2px 8px;
     border-radius: var(--rd-sm);
     border: 1px solid var(--hairline);
@@ -584,6 +603,12 @@ select {
 }
 
 /* Search Panel */
+#file-library-search-input {
+    height: 30px;
+    padding: 3px 78px 3px 10px;
+    font-size: 13px;
+}
+
 .searchpanel-search-option-btn {
     border: 1px solid var(--hairline);
     border-radius: var(--rd-sm);
@@ -636,11 +661,16 @@ pre.md-meta-block {
     color: var(--primary);
 }
 
-/* Mermaid */
-.md-fences .mermaid {
+/* Mermaid & Diagrams */
+.md-diagram-panel {
     background-color: var(--canvas);
-    border-radius: var(--rd-lg);
-    padding: 16px;
+    border-radius: var(--rd-md);
+    color: var(--body);
+}
+
+.md-diagram-panel-error {
+    color: var(--error);
+    padding: 6px 10px;
 }
 
 /* Alert (GitHub Flavored Markdown) */
@@ -706,14 +736,78 @@ pre.md-meta-block {
 
 /* Print / Export */
 @media print {
+    :root {
+        color-scheme: light;
+        --canvas: #ffffff;
+        --bg-color: #ffffff;
+        --ink: #29271d;
+        --body: #403d36;
+        --text-color: #403d36;
+        --body-strong: #302e28;
+        --muted: #6d675b;
+        --muted-soft: #6d675b;
+        --primary: #8a5a12;
+        --primary-color: #8a5a12;
+        --text-accent: #8a5a12;
+        --text-accent-hover: #70470e;
+        --hairline: #d8d2c3;
+        --hairline-soft: #f5f3ee;
+        --surface-soft: #f8f7f2;
+        --surface-card: #ffffff;
+        --surface-code: #f5f3e9;
+        --code-block-bg-color: #f5f3e9;
+        --code-block-text-color: #2f3440;
+        --code-inline-bg: rgba(61, 57, 41, 0.06);
+        --code-border: #d8d2c3;
+        --code-normal: #2f3440;
+        --code-comment: #6d675b;
+        --code-keyword: #6f3f82;
+        --code-string: #536b2c;
+        --code-number: #8a5e16;
+        --code-function: #8a5e16;
+        --code-type: #4f6f2b;
+        --code-property: #4f6f2b;
+        --code-operator: #4c463b;
+        --accent-teal: #2c6f75;
+        --success: #4b6f3d;
+        --warning: #8a5e16;
+        --error: #7c1b13;
+    }
+
+    @page { margin: 16mm 0; }
     #write { padding: 0; max-width: 100%; }
     ::-webkit-scrollbar-thumb { background-color: transparent !important; }
-    body { background-color: #ffffff; }
+    html, body { background-color: #ffffff; color: var(--body); }
     .typora-export { margin: 0; padding: 0; }
-    .typora-export #write { padding: 20mm 15mm; }
+    .typora-export #write { padding: 0 !important; max-width: 100%; }
     .typora-export .md-fences .cm-s-inner.CodeMirror {
         background-color: var(--code-block-bg-color);
         color: var(--code-block-text-color);
     }
-    @page { margin: 0; }
+
+    #write li.md-task-list-item > input[type="checkbox"]:checked,
+    #write li.task-list-item > input[type="checkbox"]:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
+    }
+
+    blockquote,
+    .md-alert {
+        break-inside: avoid;
+    }
+
+    figure.md-table-fig,
+    #write table:not(.md-grid-board),
+    .md-fences {
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+    }
+
+    #write table:not(.md-grid-board) thead {
+        display: table-header-group;
+    }
+
+    #write table:not(.md-grid-board) tr,
+    .CodeMirror-line {
+        break-inside: avoid;
+    }
 }
