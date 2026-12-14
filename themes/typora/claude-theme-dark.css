@@ -8,6 +8,8 @@
 @import url(".claude-theme-base.css");
 
 :root {
+    color-scheme: dark;
+
     /* Colors — Dark Palette */
     --primary: #e6bf7a;
     --primary-active: #f0cf92;
@@ -26,7 +28,7 @@
     --surface-card: #303030;
     --surface-cream-strong: #343533;
     --surface-dark: #1f201f;
-    --surface-code: #282c34;
+    --surface-code: #242524;
     --surface-dark-elevated: #343533;
     --surface-dark-soft: #242524;
     --on-primary: #2a1e1b;
@@ -48,6 +50,8 @@
     --code-type: #98c379;
     --code-property: #98c379;
     --code-operator: #d6cbc0;
+    --diff-added-bg: rgba(67, 81, 60, 0.35);
+    --diff-removed-bg: rgba(97, 55, 51, 0.35);
 
     /* Typora Native Overrides */
     --text-color: var(--body);
@@ -63,6 +67,9 @@
     --search-hit-bg-color: rgba(230, 191, 122, 0.24);
     --search-select-bg-color: var(--primary);
     --control-text-hover-color: var(--primary-active);
+    --hint-color: var(--muted);
+    --item-hover-text-color: var(--ink);
+    --monospace: var(--font-mono);
     --rawblock-edit-panel-bd: var(--surface-soft);
     --item-hover-bg-color: var(--surface-cream-strong);
     --active-file-bg-color: var(--surface-cream-strong);
@@ -82,23 +89,23 @@
    Code Block Highlighting — Dark Palette (lighter for contrast)
    ============================================================ */
 
-.cm-s-inner .cm-keyword { color: var(--code-keyword) !important; }
-.cm-s-inner .cm-operator { color: var(--code-operator) !important; }
-.cm-s-inner .cm-variable { color: var(--code-normal) !important; }
-.cm-s-inner .cm-variable-2 { color: var(--code-property) !important; }
-.cm-s-inner .cm-variable-3 { color: var(--code-type) !important; }
-.cm-s-inner .cm-type { color: var(--code-type) !important; }
-.cm-s-inner .cm-atom { color: var(--code-number) !important; }
-.cm-s-inner .cm-number { color: var(--code-number) !important; }
-.cm-s-inner .cm-def { color: var(--code-function) !important; }
-.cm-s-inner .cm-property { color: var(--code-property) !important; }
-.cm-s-inner .cm-builtin { color: var(--code-function) !important; }
-.cm-s-inner .cm-qualifier { color: var(--code-keyword) !important; }
-.cm-s-inner .cm-string { color: var(--code-string) !important; }
-.cm-s-inner .cm-string-2 { color: var(--code-string) !important; }
-.cm-s-inner .cm-comment { color: var(--code-comment) !important; font-style: italic; }
-.cm-s-inner .cm-tag { color: var(--code-type) !important; }
-.cm-s-inner .cm-attribute { color: var(--code-property) !important; }
-.cm-s-inner .cm-meta { color: var(--code-operator) !important; }
-.cm-s-inner .cm-header { color: var(--code-keyword) !important; }
-.cm-s-inner .cm-quote { color: var(--code-string) !important; }
+.cm-s-inner .cm-keyword { color: var(--code-keyword); }
+.cm-s-inner .cm-operator { color: var(--code-operator); }
+.cm-s-inner .cm-variable { color: var(--code-normal); }
+.cm-s-inner .cm-variable-2 { color: var(--code-property); }
+.cm-s-inner .cm-variable-3 { color: var(--code-type); }
+.cm-s-inner .cm-type { color: var(--code-type); }
+.cm-s-inner .cm-atom { color: var(--code-number); }
+.cm-s-inner .cm-number { color: var(--code-number); }
+.cm-s-inner .cm-def { color: var(--code-function); }
+.cm-s-inner .cm-property { color: var(--code-property); }
+.cm-s-inner .cm-builtin { color: var(--code-function); }
+.cm-s-inner .cm-qualifier { color: var(--code-keyword); }
+.cm-s-inner .cm-string { color: var(--code-string); }
+.cm-s-inner .cm-string-2 { color: var(--code-string); }
+.cm-s-inner .cm-comment { color: var(--code-comment); font-style: italic; }
+.cm-s-inner .cm-tag { color: var(--code-type); }
+.cm-s-inner .cm-attribute { color: var(--code-property); }
+.cm-s-inner .cm-meta { color: var(--code-operator); }
+.cm-s-inner .cm-header { color: var(--code-keyword); }
+.cm-s-inner .cm-quote { color: var(--code-string); }

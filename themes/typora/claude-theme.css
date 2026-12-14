@@ -12,6 +12,8 @@
    ============================================================ */
 
 :root {
+    color-scheme: light;
+
     /* Colors — Light Palette */
     --primary: #b7791f;
     --primary-active: #9f6819;
@@ -52,6 +54,8 @@
     --code-type: #4f6f2b;
     --code-property: #4f6f2b;
     --code-operator: #4c463b;
+    --diff-added-bg: #dce8d6;
+    --diff-removed-bg: #f0d5d1;
 
     /* Typography */
     --font-body: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
@@ -97,6 +101,9 @@
     --search-hit-bg-color: rgba(183, 121, 31, 0.16);
     --search-select-bg-color: var(--primary);
     --control-text-hover-color: var(--primary-active);
+    --hint-color: var(--muted);
+    --item-hover-text-color: var(--ink);
+    --monospace: var(--font-mono);
     --rawblock-edit-panel-bd: var(--surface-soft);
     --item-hover-bg-color: var(--surface-soft);
     --active-file-bg-color: var(--surface-cream-strong);
@@ -113,24 +120,24 @@
     --typora-monospace: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-/* CodeMirror Highlight Colors (Light mode = dark window) */
-.cm-s-inner .cm-keyword { color: var(--code-keyword) !important; }
-.cm-s-inner .cm-operator { color: var(--code-operator) !important; }
-.cm-s-inner .cm-variable { color: var(--code-normal) !important; }
-.cm-s-inner .cm-variable-2 { color: var(--code-property) !important; }
-.cm-s-inner .cm-variable-3 { color: var(--code-type) !important; }
-.cm-s-inner .cm-type { color: var(--code-type) !important; }
-.cm-s-inner .cm-atom { color: var(--code-number) !important; }
-.cm-s-inner .cm-number { color: var(--code-number) !important; }
-.cm-s-inner .cm-def { color: var(--code-function) !important; }
-.cm-s-inner .cm-property { color: var(--code-property) !important; }
-.cm-s-inner .cm-builtin { color: var(--code-function) !important; }
-.cm-s-inner .cm-qualifier { color: var(--code-keyword) !important; }
-.cm-s-inner .cm-string { color: var(--code-string) !important; }
-.cm-s-inner .cm-string-2 { color: var(--code-string) !important; }
-.cm-s-inner .cm-comment { color: var(--code-comment) !important; font-style: italic; }
-.cm-s-inner .cm-tag { color: var(--code-type) !important; }
-.cm-s-inner .cm-attribute { color: var(--code-property) !important; }
-.cm-s-inner .cm-meta { color: var(--code-operator) !important; }
-.cm-s-inner .cm-header { color: var(--code-keyword) !important; }
-.cm-s-inner .cm-quote { color: var(--code-string) !important; }
+/* CodeMirror Highlight Colors */
+.cm-s-inner .cm-keyword { color: var(--code-keyword); }
+.cm-s-inner .cm-operator { color: var(--code-operator); }
+.cm-s-inner .cm-variable { color: var(--code-normal); }
+.cm-s-inner .cm-variable-2 { color: var(--code-property); }
+.cm-s-inner .cm-variable-3 { color: var(--code-type); }
+.cm-s-inner .cm-type { color: var(--code-type); }
+.cm-s-inner .cm-atom { color: var(--code-number); }
+.cm-s-inner .cm-number { color: var(--code-number); }
+.cm-s-inner .cm-def { color: var(--code-function); }
+.cm-s-inner .cm-property { color: var(--code-property); }
+.cm-s-inner .cm-builtin { color: var(--code-function); }
+.cm-s-inner .cm-qualifier { color: var(--code-keyword); }
+.cm-s-inner .cm-string { color: var(--code-string); }
+.cm-s-inner .cm-string-2 { color: var(--code-string); }
+.cm-s-inner .cm-comment { color: var(--code-comment); font-style: italic; }
+.cm-s-inner .cm-tag { color: var(--code-type); }
+.cm-s-inner .cm-attribute { color: var(--code-property); }
+.cm-s-inner .cm-meta { color: var(--code-operator); }
+.cm-s-inner .cm-header { color: var(--code-keyword); }
+.cm-s-inner .cm-quote { color: var(--code-string); }
