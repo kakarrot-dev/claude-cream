@@ -246,6 +246,67 @@ body {
     border-left: 2px solid var(--primary);
 }
 
+.CodeMirror-scrollbar-filler,
+.CodeMirror-gutter-filler {
+    background-color: transparent;
+}
+
+.cm-s-inner .cm-positive {
+    color: var(--success);
+    background-color: var(--diff-added-bg);
+}
+
+.cm-s-inner .cm-negative {
+    color: var(--error);
+    background-color: var(--diff-removed-bg);
+}
+
+.cm-s-inner .cm-link {
+    color: var(--accent-teal);
+}
+
+.cm-s-inner .cm-error {
+    color: var(--error);
+}
+
+/* Source Code Mode */
+#typora-source {
+    background-color: var(--canvas);
+    color: var(--body);
+}
+
+#typora-source .CodeMirror-gutters {
+    background-color: transparent;
+    border-right: none;
+    min-width: 0;
+}
+
+.CodeMirror.cm-s-typora-default {
+    font-family: var(--font-mono);
+    color: var(--body);
+}
+
+.CodeMirror.cm-s-typora-default div.CodeMirror-cursor {
+    border-left: 2px solid var(--primary);
+}
+
+.cm-s-typora-default .CodeMirror-activeline-background {
+    background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.cm-s-typora-default .cm-header { color: var(--ink); font-weight: 600; }
+.cm-s-typora-default .cm-link { color: var(--text-accent); }
+.cm-s-typora-default .cm-string { color: var(--code-string); }
+.cm-s-typora-default .cm-comment,
+.cm-s-typora-default .cm-code { color: var(--code-normal); }
+.cm-s-typora-default .cm-tag { color: var(--accent-teal); }
+.cm-s-typora-default .cm-attribute { color: var(--code-property); }
+.cm-s-typora-default .cm-quote { color: var(--muted); }
+.cm-s-typora-default .cm-strong { color: var(--body-strong); }
+.cm-s-typora-default .cm-atom,
+.cm-s-typora-default .cm-number { color: var(--code-number); }
+.cm-s-typora-default .cm-meta { color: var(--muted); }
+
 /* ============================================================
    7. Blockquote / List / Task List
    ============================================================ */
@@ -599,7 +660,7 @@ select {
 pre.md-meta-block {
     font-family: var(--font-mono);
     font-size: 14px;
-    color: var(--muted-soft);
+    color: var(--muted);
     background-color: var(--surface-soft);
     padding: 16px 20px;
     border-radius: var(--rd-md);
