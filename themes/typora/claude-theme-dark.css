@@ -62,6 +62,10 @@
 
     --search-hit-bg-color: rgba(230, 191, 122, 0.24);
     --search-select-bg-color: var(--primary);
+    --search-select-text-color: var(--on-primary);
+    --blur-text-color: #5c5a54;
+    --mermaid-theme: night;
+    --mermaid-font-family: var(--font-body);
     --control-text-hover-color: var(--primary-active);
     --rawblock-edit-panel-bd: var(--surface-soft);
     --item-hover-bg-color: var(--surface-cream-strong);
@@ -102,3 +106,24 @@
 .cm-s-inner .cm-meta { color: var(--code-operator) !important; }
 .cm-s-inner .cm-header { color: var(--code-keyword) !important; }
 .cm-s-inner .cm-quote { color: var(--code-string) !important; }
+
+/* Dark checkbox tick uses --on-primary (#2a1e1b) on amber #e6bf7a for 9.31:1 contrast */
+#write li.md-task-list-item > input[type="checkbox"]:checked,
+#write li.task-list-item > input[type="checkbox"]:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%232a1e1b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2'/%3E%3C/svg%3E");
+}
+
+/* Keep dark-rendered Mermaid SVGs and checked task ticks legible in light PDF print */
+@media print {
+    #write li.md-task-list-item > input[type="checkbox"]:checked,
+    #write li.task-list-item > input[type="checkbox"]:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2'/%3E%3C/svg%3E");
+    }
+
+    .md-diagram-panel:has(> .md-diagram-panel-preview > svg.mermaid-svg),
+    .md-diagram-panel[lang="mermaid"] {
+        background-color: #262725;
+        padding: 12px 16px;
+        border-radius: 8px;
+    }
+}

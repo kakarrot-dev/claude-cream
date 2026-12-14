@@ -96,6 +96,10 @@
 
     --search-hit-bg-color: rgba(183, 121, 31, 0.16);
     --search-select-bg-color: var(--primary);
+    --search-select-text-color: var(--on-primary);
+    --blur-text-color: #b0aa9c;
+    --mermaid-theme: default;
+    --mermaid-font-family: var(--font-body);
     --control-text-hover-color: var(--primary-active);
     --rawblock-edit-panel-bd: var(--surface-soft);
     --item-hover-bg-color: var(--surface-soft);
