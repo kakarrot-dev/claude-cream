@@ -137,7 +137,7 @@ Design Tokens（JSON）→ Cursor / VS Code Theme JSON、Zed Theme JSON、Typora
 
 ```bash
 # Typora（macOS 示例）
-cp themes/typora/*.css themes/typora/.claude-theme-base.css \
+cp -R themes/typora/*.css themes/typora/claude-theme \
   "$HOME/Library/Application Support/abnerworks.Typora/themes/"
 
 # Obsidian（按本机 vault 路径调整）

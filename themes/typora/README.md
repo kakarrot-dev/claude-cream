@@ -8,14 +8,14 @@
 |---|---|
 | `claude-theme.css` | Light 主题入口 |
 | `claude-theme-dark.css` | Dark 主题入口 |
-| `.claude-theme-base.css` | 两种模式共享的排版与组件样式 |
+| `claude-theme/base.css` | 两种模式共享的排版与组件样式（放在子目录，避免 Windows Typora 将其扫描进主题菜单） |
 
 ## 安装
 
 macOS：
 
 ```bash
-cp themes/typora/*.css themes/typora/.claude-theme-base.css \
+cp -R themes/typora/*.css themes/typora/claude-theme \
   "$HOME/Library/Application Support/abnerworks.Typora/themes/"
 ```
 
@@ -32,7 +32,7 @@ Windows 使用 `%APPDATA%\Typora\themes\`，Linux 使用 `~/.config/Typora/theme
 
 ## 验证
 
-1. 检查三个 CSS 文件均已复制。
+1. 检查 `claude-theme.css`、`claude-theme-dark.css` 与 `claude-theme/base.css` 均已复制。
 2. 分别打开 Light 与 Dark 主题。
 3. 使用根目录 `markdown-showcase.md` 核对标题、列表、引用、表格与代码块。
 4. 运行 `git diff --check`。

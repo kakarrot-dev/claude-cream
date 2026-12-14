@@ -5,7 +5,7 @@
  * License: MIT
  */
 
-@import url(".claude-theme-base.css");
+@import url("claude-theme/base.css");
 
 /* ============================================================
    1. :root — CSS Variables (from tokens.json)
@@ -110,7 +110,7 @@
     --window-border: 1px solid var(--hairline);
     --md-char-color: var(--muted-soft);
     --meta-content-color: var(--muted-soft);
-    --typora-monospace: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --monospace: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 /* CodeMirror Highlight Colors (Light mode = dark window) */
