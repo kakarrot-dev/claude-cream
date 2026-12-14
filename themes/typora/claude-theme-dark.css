@@ -5,7 +5,7 @@
  * License: MIT
  */
 
-@import url(".claude-theme-base.css");
+@import url("claude-theme/base.css");
 
 :root {
     /* Colors — Dark Palette */

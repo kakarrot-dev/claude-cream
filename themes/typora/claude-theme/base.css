@@ -24,7 +24,7 @@
     --rd-pill: 9999px;
     --page-width: min(1000px, 92%);
     --page-padding: 48px 24px 96px;
-    --typora-monospace: var(--font-mono);
+    --monospace: var(--font-mono);
     --shadow-soft: 0 10px 34px -24px rgba(0, 0, 0, 0.38);
     --shadow-floating: 0 18px 60px -30px rgba(0, 0, 0, 0.26);
 }
@@ -477,13 +477,13 @@ kbd {
 }
 
 /* Top Bar */
-#top-title-bar {
+#top-titlebar {
     background-color: var(--canvas);
     border-bottom: 1px solid var(--hairline);
 }
 
 /* Status Bar */
-footer#footer {
+footer.ty-footer {
     background-color: var(--surface-soft);
     border-top: 1px solid var(--hairline);
     color: var(--muted);
@@ -541,13 +541,13 @@ footer#footer {
     color: var(--ink);
 }
 
-.btn.primary {
+.btn-primary {
     background-color: var(--primary);
     color: var(--on-primary);
     border-color: var(--primary);
 }
 
-.btn.primary:hover {
+.btn-primary:hover {
     background-color: var(--primary-active);
 }
 

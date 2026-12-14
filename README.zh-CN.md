@@ -120,7 +120,7 @@ cp themes/zed/claude-cream.json "$HOME/.config/zed/themes/"
 
 ```bash
 # macOS
-cp themes/typora/*.css themes/typora/.claude-theme-base.css \
+cp -R themes/typora/*.css themes/typora/claude-theme \
   "$HOME/Library/Application Support/abnerworks.Typora/themes/"
 ```
 

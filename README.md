@@ -124,7 +124,7 @@ Open Zed's Theme Selector and choose `Claude Cream Light` or `Claude Cream Dark`
 
 ```bash
 # macOS
-cp themes/typora/*.css themes/typora/.claude-theme-base.css \
+cp -R themes/typora/*.css themes/typora/claude-theme \
   "$HOME/Library/Application Support/abnerworks.Typora/themes/"
 ```
 
