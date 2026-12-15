@@ -942,6 +942,26 @@ body.theme-dark .cm-quote {
     margin: 1em 0;
 }
 
+/* Embedded sections already sit inside the host note's reading width. */
+.internal-embed[data-type="heading"] {
+    --embed-padding: 0;
+    --file-line-width: 100%;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    padding: var(--size-4-2) 0;
+}
+
+.internal-embed[data-type="heading"] .el-pre > .mermaid {
+    margin-block: var(--p-spacing);
+    overflow-x: auto;
+}
+
+/* The scrollable table wrapper prevents the paragraph and table margins from collapsing. */
+.internal-embed[data-type="heading"] .el-p + .el-table > table {
+    margin-top: 0;
+}
+
 .markdown-embed-title {
     color: var(--text-normal);
     font-weight: 600;
