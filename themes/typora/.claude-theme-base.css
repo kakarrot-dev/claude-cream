@@ -22,7 +22,7 @@
     --rd-lg: 12px;
     --rd-xl: 16px;
     --rd-pill: 9999px;
-    --page-width: min(1000px, 92%);
+    --page-width: min(760px, 92%);
     --page-padding: 48px 24px 96px;
     --typora-monospace: var(--font-mono);
     --shadow-soft: 0 10px 34px -24px rgba(0, 0, 0, 0.38);
@@ -232,14 +232,16 @@ body {
     padding: 0;
 }
 
-.cm-s-inner .CodeMirror-matchingbracket {
-    color: var(--on-dark) !important;
-    background-color: rgba(255, 255, 255, 0.1);
+/* Bracket matches must outrank the syntax colors in the imported theme. */
+.cm-s-inner.CodeMirror .CodeMirror-matchingbracket {
+    color: var(--search-select-text-color) !important;
+    background-color: var(--search-select-bg-color);
     border-radius: 2px;
 }
 
-.cm-s-inner div.CodeMirror-selected {
-    background: rgba(255, 255, 255, 0.1) !important;
+.cm-s-inner .CodeMirror-selected,
+.cm-s-inner .CodeMirror-selectedtext {
+    background: var(--code-selection) !important;
 }
 
 .CodeMirror div.CodeMirror-cursor {
@@ -264,6 +266,10 @@ blockquote {
 
 blockquote blockquote {
     margin: 0.5em 0;
+    border-left-width: 1px;
+    border-left-color: var(--hairline);
+    box-shadow: none;
+    font-size: inherit;
 }
 
 /* Lists */
@@ -278,7 +284,7 @@ blockquote blockquote {
 }
 
 ::marker {
-    color: var(--primary);
+    color: var(--text-accent);
     font-weight: 500;
 }
 
@@ -309,10 +315,15 @@ blockquote blockquote {
 #write li.task-list-item > input[type="checkbox"]:checked {
     background-color: var(--primary);
     border-color: var(--primary);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 11px;
+}
+
+#write li.md-task-list-item > input[type="checkbox"]:checked::after,
+#write li.task-list-item > input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--on-primary);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E") center / 11px no-repeat;
 }
 
 /* ============================================================
@@ -378,19 +389,19 @@ hr {
 /* Footnote */
 sup.md-footnote {
     background-color: var(--surface-soft);
-    color: var(--primary);
+    color: var(--text-accent);
     padding: 0 4px;
     border-radius: 3px;
     font-size: 0.8em;
 }
 
 .md-def-name {
-    color: var(--primary);
+    color: var(--text-accent);
 }
 
 /* Highlight */
 mark {
-    background: var(--select-text-bg-color);
+    background: var(--highlight-color);
     padding: 1px 4px;
     border-radius: 2px;
     color: var(--ink);
@@ -455,7 +466,7 @@ kbd {
 
 #outline-content .outline-active,
 .pin-outline .outline-active {
-    color: var(--primary);
+    color: var(--text-accent);
     font-weight: 500;
 }
 
@@ -465,7 +476,7 @@ kbd {
 }
 
 .info-panel-tab.active {
-    color: var(--primary);
+    color: var(--text-accent);
 }
 
 .active-tab-files #info-panel-tab-file .info-panel-tab-border,
@@ -541,14 +552,17 @@ footer#footer {
     color: var(--ink);
 }
 
-.btn.primary {
-    background-color: var(--primary);
+.btn.primary,
+.btn.btn-primary {
+    background-color: var(--text-accent);
     color: var(--on-primary);
-    border-color: var(--primary);
+    border-color: var(--text-accent);
 }
 
-.btn.primary:hover {
-    background-color: var(--primary-active);
+.btn.primary:hover,
+.btn.btn-primary:hover {
+    background-color: var(--text-accent-hover);
+    border-color: var(--text-accent-hover);
 }
 
 /* Input */
@@ -599,7 +613,7 @@ select {
 pre.md-meta-block {
     font-family: var(--font-mono);
     font-size: 14px;
-    color: var(--muted-soft);
+    color: var(--muted);
     background-color: var(--surface-soft);
     padding: 16px 20px;
     border-radius: var(--rd-md);
@@ -628,12 +642,12 @@ pre.md-meta-block {
 }
 
 .md-toc-item a:hover {
-    color: var(--primary);
+    color: var(--text-accent-hover);
 }
 
 /* Math */
 .md-inline-math script {
-    color: var(--primary);
+    color: var(--text-accent);
 }
 
 /* Mermaid */
@@ -677,7 +691,7 @@ pre.md-meta-block {
 }
 
 .md-alert-text-important {
-    color: var(--primary);
+    color: var(--text-accent);
 }
 
 .md-alert.md-alert-important {

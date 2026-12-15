@@ -45,10 +45,26 @@ def contrast(foreground: str, background: str) -> float:
     return (lighter + 0.05) / (darker + 0.05)
 
 
-def require_text(path: str, expected: str) -> None:
-    content = (ROOT / path).read_text(encoding="utf-8")
-    if expected not in content:
-        fail(f"{path}: missing mapped value {expected}")
+def require_color(name: str, actual: str | None, expected: str) -> None:
+    if actual != expected:
+        fail(f"{name}: expected {expected}, got {actual}")
+
+
+def require_contrast(name: str, foreground: str, background: str) -> None:
+    ratio = contrast(foreground, background)
+    if ratio < 4.5:
+        fail(f"{name}: contrast {ratio:.2f}:1 is below 4.5:1 ({foreground} on {background})")
+
+
+def composite(overlay: str, background: str) -> str:
+    """Blend an #RRGGBBAA highlight over an opaque editor background."""
+    alpha = int(overlay[7:9], 16) / 255
+    channels = []
+    for i in (1, 3, 5):
+        front = int(overlay[i:i + 2], 16)
+        back = int(background[i:i + 2], 16)
+        channels.append(round(front * alpha + back * (1 - alpha)))
+    return "#" + bytes(channels).hex()
 
 
 def validate_token_shape(tokens: dict[str, object]) -> None:
@@ -74,82 +90,146 @@ def validate_token_shape(tokens: dict[str, object]) -> None:
 
 
 def validate_contrast(tokens: dict[str, object]) -> None:
-    colors = tokens["colors"]
-    syntax = tokens["syntax"]
-    editor = tokens["editor"]
+    for mode, colors in tokens["colors"].items():
+        for role in ("body", "muted", "text-accent", "text-accent-hover"):
+            require_contrast(f"colors.{mode}.{role}", colors[role], colors["canvas"])
+        for role in ("text-accent", "text-accent-hover"):
+            require_contrast(f"button.{mode}.{role}", colors["on-primary"], colors[role])
 
-    checks = [
-        (
-            "colors.light.text-accent",
-            colors["light"]["text-accent"],
-            colors["light"]["canvas"],
-        ),
-        (
-            "colors.dark.text-accent",
-            colors["dark"]["text-accent"],
-            colors["dark"]["canvas"],
-        ),
-    ]
-    checks.extend(
-        (
-            f"syntax.{mode}.comment",
-            syntax[mode]["comment"],
-            editor[mode]["canvas-default"],
-        )
-        for mode in syntax
-    )
-
-    for name, foreground, background in checks:
-        ratio = contrast(foreground, background)
-        if ratio < 4.5:
-            fail(
-                f"{name}: contrast {ratio:.2f}:1 is below 4.5:1 "
-                f"({foreground} on {background})"
-            )
+    for mode, editor in tokens["editor"].items():
+        require_contrast(f"{mode}.line-number", editor["line-number"], editor["canvas-default"])
+        require_contrast(f"{mode}.find", editor["find-foreground"], editor["find-match"])
+        require_contrast(f"{mode}.selection", editor["foreground-default"], editor["selection"])
+        # VS Code only replaces syntax colors on selection in high contrast mode.
+        surfaces = ["canvas-default", "line-highlight"]
+        if not mode.endswith("high-contrast"):
+            surfaces.append("selection")
+        for surface in surfaces:
+            for role, color in tokens["syntax"][mode].items():
+                require_contrast(f"syntax.{mode}.{role} on {surface}", color, editor[surface])
 
 
-def validate_theme_mappings(tokens: dict[str, object]) -> None:
-    colors = tokens["colors"]
-    syntax = tokens["syntax"]
-
-    mappings = {
-        "themes/typora/claude-theme.css": [
-            colors["light"]["primary"],
-            colors["light"]["text-accent"],
-            syntax["light"]["comment"],
-        ],
-        "themes/typora/claude-theme-dark.css": [
-            colors["dark"]["primary"],
-            colors["dark"]["text-accent"],
-            syntax["dark"]["comment"],
-        ],
-        "themes/obsidian/theme.css": [
-            colors["light"]["text-accent"],
-            colors["dark"]["text-accent"],
-            syntax["light"]["comment"],
-            syntax["dark"]["comment"],
-        ],
-        "themes/vscode/themes/claude-cream-color-theme.json": [
-            colors["light"]["text-accent"],
-            syntax["light"]["comment"],
-        ],
-        "themes/vscode/themes/claude-cream-dark-color-theme.json": [
-            colors["dark"]["text-accent"],
-            syntax["dark"]["comment"],
-        ],
-        "themes/vscode/themes/claude-cream-dark-dimmed-color-theme.json": [
-            syntax["dark-dimmed"]["comment"],
-        ],
-        "themes/zed/claude-cream.json": [
-            f'{colors["light"]["text-accent"]}ff',
-            f'{colors["dark"]["text-accent"]}ff',
-            f'{syntax["light"]["comment"]}ff',
-            f'{syntax["dark"]["comment"]}ff',
-        ],
+def validate_vscode(tokens: dict[str, object]) -> None:
+    suffixes = {
+        "light": "", "dark": "-dark", "dark-dimmed": "-dark-dimmed",
+        "light-high-contrast": "-high-contrast", "dark-high-contrast": "-dark-high-contrast",
     }
-    for path, values in mappings.items():
-        for value in values:
-            require_text(path, value)
+    scopes = {
+        "keyword": "keyword", "string": "string", "comment": "comment",
+        "function": "entity.name.function", "type": "entity.name.type", "variable": "variable",
+        "number": "constant.numeric", "operator": "keyword.operator", "punctuation": "punctuation",
+        "tag": "entity.name.tag", "attribute": "entity.other.attribute-name",
+    }
+    directory = ROOT / "themes" / "vscode" / "themes"
+    for mode, suffix in suffixes.items():
+        theme = load_json(directory / f"claude-cream{suffix}-color-theme.json")
+        editor = tokens["editor"][mode]
+        colors = tokens["colors"][mode.split("-")[0]]
+        ui = theme["colors"]
+        if "include" in theme:
+            ui = {**load_json(directory / theme["include"])["colors"], **ui}
+        fields = {
+            "editor.background": editor["canvas-default"],
+            "editor.foreground": editor["foreground-default"],
+            "editor.lineHighlightBackground": editor["line-highlight"],
+            "editorLineNumber.foreground": editor["line-number"],
+            "editor.selectionBackground": editor["selection"],
+            "editor.findMatchBackground": editor["find-match"],
+            "editor.findMatchHighlightBackground": editor["find-highlight"],
+            "editor.findMatchForeground": editor["find-foreground"],
+            "button.background": colors["text-accent"],
+            "button.hoverBackground": colors["text-accent-hover"],
+            "button.foreground": colors["on-primary"],
+        }
+        if mode.endswith("high-contrast"):
+            fields["editor.selectionForeground"] = editor["foreground-default"]
+        for key, value in fields.items():
+            require_color(f"vscode.{mode}.{key}", ui.get(key), value)
+
+        textmate = {
+            scope: rule["settings"].get("foreground")
+            for rule in theme["tokenColors"] for scope in rule["scope"]
+        }
+        if mode == "dark-dimmed":
+            # These more specific scopes otherwise keep the parent theme's darker colors.
+            for scope, role in (("variable.other.constant", "number"), ("meta.diff.range", "keyword")):
+                require_color(f"vscode.{mode}.{scope}", textmate.get(scope), tokens["syntax"][mode][role])
+        semantic = theme["semanticTokenColors"]
+        for role, color in tokens["syntax"][mode].items():
+            require_color(f"vscode.{mode}.{role}", textmate.get(scopes[role]), color)
+            if role in semantic:
+                value = semantic[role]
+                if isinstance(value, dict):
+                    value = value["foreground"]
+                require_color(f"vscode.{mode}.semantic.{role}", value, color)
+
+
+def validate_zed(tokens: dict[str, object]) -> None:
+    themes = load_json(ROOT / "themes" / "zed" / "claude-cream.json")["themes"]
+    styles = {t["appearance"]: t["style"] for t in themes}
+    if len(themes) != 2 or set(styles) != {"light", "dark"}:
+        fail("zed: expected one light and one dark theme")
+    if styles["light"].keys() != styles["dark"].keys():
+        fail("zed: light and dark style keys differ")
+    for mode, style in styles.items():
+        syntax = tokens["syntax"][mode]
+        editor = tokens["editor"][mode]
+        for role, color in syntax.items():
+            actual = style["syntax"].get(role, {}).get("color")
+            require_color(f"zed.{mode}.{role}", actual, color + "ff")
+        fields = {
+            "text.accent": tokens["colors"][mode]["text-accent"],
+            "editor.background": editor["canvas-default"],
+            "editor.active_line.background": editor["line-highlight"],
+            "editor.line_number": editor["line-number"],
+        }
+        for key, color in fields.items():
+            require_color(f"zed.{mode}.{key}", style.get(key), color + "ff")
+        overlays = {
+            "search": (style["search.match_background"], editor["find-highlight"]),
+            "selection": (style["players"][0]["selection"], editor["selection"] + "e6"),
+        }
+        for key, (actual, expected) in overlays.items():
+            require_color(f"zed.{mode}.{key}", actual, expected)
+            for surface in ("canvas-default", "line-highlight"):
+                background = composite(actual, editor[surface])
+                for role, color in syntax.items():
+                    require_contrast(f"zed.{mode}.{key}.{role} on {surface}", color, background)
+
+
+def validate_writing_themes(tokens: dict[str, object]) -> None:
+    obsidian = (ROOT / "themes" / "obsidian" / "theme.css").read_text(encoding="utf-8")
+    for mode, colors in tokens["colors"].items():
+        syntax = tokens["syntax"][mode]
+        editor = tokens["editor"][mode]
+        filename = "claude-theme.css" if mode == "light" else "claude-theme-dark.css"
+        typora = (ROOT / "themes" / "typora" / filename).read_text(encoding="utf-8")
+        selector = "body" if mode == "light" else "body.theme-dark"
+        block = obsidian.partition(selector + " {")[2].partition("}")[0]
+        for app, css in (("typora", typora), ("obsidian", block)):
+            values = dict(re.findall(r"(--[\w-]+):\s*([^;]+);", css))
+            require_color(f"{app}.{mode}.text-accent", values.get("--text-accent"), colors["text-accent"])
+            for role in ("comment", "number", "function", "keyword", "string", "tag", "type"):
+                require_color(f"{app}.{mode}.{role}", values.get(f"--code-{role}"), syntax[role])
+            if app == "typora":
+                fields = {
+                    "--code-selection": editor["selection"],
+                    "--search-select-bg-color": editor["find-match"],
+                    "--search-select-text-color": editor["find-foreground"],
+                    "--select-text-bg-color": colors["text-selection"],
+                    "--highlight-color": colors["highlight"],
+                    "--search-hit-bg-color": colors["search-hit"],
+                }
+            else:
+                fields = {
+                    "--claude-code-bracket-bg": editor["find-match"],
+                    "--claude-code-bracket-color": editor["find-foreground"],
+                    "--text-selection": colors["text-selection"],
+                    "--text-highlight-bg": colors["highlight"],
+                    "--highlight-background": colors["search-hit"],
+                }
+            for key, value in fields.items():
+                require_color(f"{app}.{mode}.{key}", values.get(key), value)
 
 
 def validate_codex(tokens: dict[str, object]) -> None:
@@ -157,8 +237,8 @@ def validate_codex(tokens: dict[str, object]) -> None:
         path = ROOT / "themes" / "codex" / f"claude-cream-{mode}.theme"
         content = path.read_text(encoding="utf-8")
         prefix = "codex-theme-v1:"
-        if not content.startswith(prefix):
-            fail(f"{path.relative_to(ROOT)}: invalid prefix")
+        if not content.startswith(prefix) or len(content.splitlines()) != 1:
+            fail(f"{path.relative_to(ROOT)}: expected a single {prefix} string")
         payload = json.loads(content[len(prefix) :])
         expected = tokens["colors"][mode]
         if payload["variant"] != mode:
@@ -169,21 +249,38 @@ def validate_codex(tokens: dict[str, object]) -> None:
             fail(f"{path.relative_to(ROOT)}: surface token drift")
         if payload["theme"]["ink"] != expected["ink"]:
             fail(f"{path.relative_to(ROOT)}: ink token drift")
+        if payload["theme"].get("opaqueWindows") is not True:
+            fail(f"{path.relative_to(ROOT)}: expected opaque windows")
+        semantic = payload["theme"]["semanticColors"]
+        for key, role in (("diffAdded", "success"), ("diffRemoved", "error"), ("skill", "accent-teal")):
+            require_color(f"codex.{mode}.{key}", semantic.get(key), expected[role])
 
 
-def validate_ghostty() -> None:
+def validate_ghostty(tokens: dict[str, object]) -> None:
     for mode in ("light", "dark"):
         path = ROOT / "themes" / "ghostty" / f"claude-cream-{mode}"
         content = path.read_text(encoding="utf-8")
-        indexes = {
-            int(match.group(1))
-            for match in re.finditer(r"^palette\s*=\s*(\d+)\s*=", content, re.MULTILINE)
-        }
-        if indexes != set(range(16)):
-            fail(f"{path.relative_to(ROOT)}: palette must contain indexes 0-15")
-        for field in ("background", "foreground", "cursor-color", "selection-background"):
-            if not re.search(rf"^{field}\s*=", content, re.MULTILINE):
-                fail(f"{path.relative_to(ROOT)}: missing {field}")
+        pairs = re.findall(r"^palette\s*=\s*(\d+)=([0-9a-fA-F]{6})$", content, re.MULTILINE)
+        palette = {int(index): "#" + color for index, color in pairs}
+        if len(pairs) != 16 or set(palette) != set(range(16)):
+            fail(f"{path.relative_to(ROOT)}: expected one color per ANSI index 0-15")
+        fields = dict(re.findall(r"^([a-z-]+)\s*=\s*(\S+)$", content, re.MULTILINE))
+        colors = tokens["colors"][mode]
+        for key, role in (("background", "canvas"), ("foreground", "body"), ("cursor-color", "primary")):
+            require_color(f"ghostty.{mode}.{key}", fields.get(key), colors[role][1:])
+        for key in ("selection-foreground", "selection-background"):
+            if not re.fullmatch(r"[0-9a-fA-F]{6}", fields.get(key, "")):
+                fail(f"{path.relative_to(ROOT)}: missing or invalid {key}")
+        require_contrast(f"ghostty.{mode}.selection", "#" + fields["selection-foreground"],
+                         "#" + fields["selection-background"])
+        # The black and white slots double as backgrounds. Ghostty adjusts them at render time.
+        if fields.get("minimum-contrast") != "3":
+            fail(f"{path.relative_to(ROOT)}: expected minimum-contrast = 3")
+        for index, color in palette.items():
+            if index not in (0, 7, 15):
+                require_contrast(f"ghostty.{mode}.ansi.{index}", color, colors["canvas"])
+        require_color(f"ghostty.{mode}.bright-blue", palette[12], colors["ansi-bright-blue"])
+        require_color(f"ghostty.{mode}.bright-cyan", palette[14], colors["ansi-bright-cyan"])
 
 
 def validate_typora_names() -> None:
@@ -196,9 +293,11 @@ def main() -> None:
     tokens = load_json(TOKENS_PATH)
     validate_token_shape(tokens)
     validate_contrast(tokens)
-    validate_theme_mappings(tokens)
+    validate_vscode(tokens)
+    validate_zed(tokens)
+    validate_writing_themes(tokens)
     validate_codex(tokens)
-    validate_ghostty()
+    validate_ghostty(tokens)
     validate_typora_names()
 
     subprocess.run(

@@ -7,6 +7,7 @@
 # 主体背景 & 前景
 background = f5f3e9
 foreground = 403d36
+minimum-contrast = 3
 
 # 光标（琥珀金）
 cursor-color = b7791f
@@ -35,22 +36,22 @@ palette = 4=375b87
 palette = 5=6f3f82
 # 6  Cyan / 青绿 accent-teal
 palette = 6=2c6f75
-# 7  White / 弱正文米色
+# 7  White / 米色
 palette = 7=d8d2c3
 
 # 8  Bright Black / 暖灰
-palette = 8=8d8575
+palette = 8=6d675b
 # 9  Bright Red / 提亮红
 palette = 9=aa4a40
 # 10 Bright Green
-palette = 10=6f914f
-# 11 Bright Yellow / 琥珀 accent-amber
-palette = 11=b7791f
+palette = 10=536b2c
+# 11 Bright Yellow / 文字琥珀
+palette = 11=8a5a12
 # 12 Bright Blue
-palette = 12=5479a8
+palette = 12=466991
 # 13 Bright Magenta
 palette = 13=8d5aa0
 # 14 Bright Cyan
-palette = 14=4d8f95
-# 15 Bright White / 深墨强调
+palette = 14=327177
+# 15 Bright White / 纯白
 palette = 15=ffffff

@@ -11,7 +11,7 @@ Codex 会分别保存浅色与深色主题，因此需要导入两次：
 3. 在“深色主题”中点击“导入”，粘贴 [`claude-cream-dark.theme`](claude-cream-dark.theme) 的完整单行内容。
 4. 将外观模式设为“系统”，即可随系统自动切换。
 
-主题启用了半透明侧边栏。UI 字体使用 `PingFang SC`，代码字体使用 `JetBrains Mono`，未安装代码字体时由 Codex 使用本机后备字体。
+两套主题均设置 `opaqueWindows: true`，减少桌面背景对侧边栏明暗的影响。UI 字体使用 `PingFang SC`，代码字体使用 `JetBrains Mono`，未安装代码字体时由 Codex 使用本机后备字体。
 
 ## Token 映射
 

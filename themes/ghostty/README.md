@@ -24,18 +24,25 @@ cp themes/ghostty/claude-cream-light themes/ghostty/claude-cream-dark \
 theme = light:claude-cream-light,dark:claude-cream-dark
 ```
 
-重启 Ghostty 后即可跟随系统切换。`config.ghostty` 包含字体、快捷键、剪贴板等完整个人配置，只作为可选参考；请按需合并，不要覆盖已有配置。
+重启 Ghostty 后，配色会随系统外观切换，无需安装整份配置。
+
+可选的 `config.ghostty` 使用不透明背景和主题选区，保留字体原有粗细，单元格高度增加 25%。终端程序读取剪贴板前会询问，粘贴可能触发命令执行的内容时会提示确认。该文件还包含个人快捷键，请按需合并，避免覆盖已有配置。
 
 ## 设计映射
 
-- 背景、前景、光标、选区和 ANSI 16 色映射自 `tokens/tokens.json`。
-- Light 使用暖象牙背景，Dark 使用暖炭灰背景。
+- 背景、前景、光标和主要 ANSI 颜色取自 `tokens/tokens.json`。Light 使用暖象牙背景，Dark 使用暖炭灰背景。
 - 琥珀金承担光标和强调色，青绿色承担 Cyan 语义。
+- ANSI 0、7、15 保留黑白层次，供背景和反显使用。两套主题均设置 [`minimum-contrast = 3`](https://ghostty.org/docs/config/reference#minimum-contrast)，由 Ghostty 动态调整低对比度文字。用户配置中的同名设置优先。
 - 推荐安装 JetBrainsMono Nerd Font Mono。
 
 ## 验证
 
-1. 重启 Ghostty，确认配置无解析错误。
-2. 分别切换系统 Light / Dark 外观。
-3. 检查 ANSI 16 色、选区、光标和长文本滚动。
-4. 运行 `git diff --check`。
+重启 Ghostty，确认配置无解析错误。分别在浅色和深色下用 Bash 或 Zsh 运行以下命令，检查 16 色前景、背景和反显中的文字是否清晰。
+
+```bash
+for i in {0..15}; do
+  printf '\033[38;5;%dm%2d 前景\033[0m  \033[48;5;%dm 背景 \033[0m  \033[7;38;5;%dm 反显 \033[0m\n' "$i" "$i" "$i" "$i"
+done
+```
+
+拖选几行彩色输出，确认选区使用主题配色，再检查光标和长文本滚动。

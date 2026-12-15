@@ -13,12 +13,16 @@
 
 ## 安装
 
+将下面的路径换成已有的知识库路径，从仓库根目录执行。更新前请备份自己改过的样式。
+
 ```bash
 VAULT="/path/to/your/vault"
-mkdir -p "$VAULT/.obsidian/themes"
-cp -R themes/obsidian \
-  "$VAULT/.obsidian/themes/Claude Cream"
+THEME="$VAULT/.obsidian/themes/Claude Cream"
+mkdir -p "$THEME"
+cp -R themes/obsidian/. "$THEME/"
 ```
+
+主题文件夹名和 `manifest.json` 的 `name` 都应为 `Claude Cream`。如果旧版目录名是 `claude-cream`，升级时请改用新目录名，重新选择主题。
 
 进入 Obsidian 的“设置 → 外观 → 主题”，选择 `Claude Cream`。如需调整页宽、字号和强调色，可安装 Style Settings 插件。
 

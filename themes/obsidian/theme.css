@@ -68,8 +68,9 @@ body {
     --text-accent-hover: #70470e;
     --text-error: #7c1b13;
     --text-success: #4b6f3d;
-    --text-selection: rgba(183, 121, 31, 0.16);
+    --text-selection: rgba(111, 63, 130, 0.14);
     --text-highlight-bg: rgba(226, 188, 103, 0.36);
+    --highlight-background: rgba(44, 111, 117, 0.18);
     --text-on-accent: #fff8f3;
 
     --interactive-accent: #b7791f;
@@ -80,24 +81,27 @@ body {
 
     --code-background: #ffffff;
     --code-normal: #2f3440;
-    --code-comment: #756e62;
+    --code-comment: #6d675b;
     --code-keyword: #6f3f82;
     --code-string: #536b2c;
-    --code-number: #8a5e16;
+    --code-number: #984832;
+    --code-type: #2c6f75;
     --code-function: #8a5e16;
     --code-variable: #2f3440;
     --code-operator: #4c463b;
     --code-property: #4f6f2b;
     --code-punctuation: #5b554b;
-    --code-tag: #b7791f;
-    --code-important: #b7791f;
+    --code-tag: #8a5a12;
+    --code-important: #8a5a12;
+    --claude-code-bracket-bg: #e4bd72;
+    --claude-code-bracket-color: #29271d;
     --claude-code-inline-bg: rgba(61, 57, 41, 0.06);
     --claude-code-border: #d8d2c3;
 
     --link-color: #8a5a12;
     --link-color-hover: #70470e;
     --link-external-color: #8a5e16;
-    --link-external-color-hover: #a8731d;
+    --link-external-color-hover: #70470e;
 
     --blockquote-background-color: #f8f7f2;
     --blockquote-border-color: #c7b893;
@@ -160,7 +164,7 @@ body {
     --scrollbar-thumb-bg: rgba(88, 83, 66, 0.18);
     --scrollbar-active-thumb-bg: rgba(88, 83, 66, 0.28);
 
-    --graph-text: #8d8575;
+    --graph-text: #6d675b;
     --graph-line: #d8d2c3;
     --graph-node: #6d675b;
     --graph-node-unresolved: #c5bdab;
@@ -191,8 +195,8 @@ body {
     --h5-size: 0.9em;
     --h6-size: 0.85em;
 
-    --file-line-width: min(1000px, 92%);
-    --line-width: min(760px, 90%);
+    --line-width: 760px;
+    --file-line-width: min(var(--line-width), 92%);
     --line-height: 1.65;
     --p-spacing: 1.2em;
     --heading-spacing: 1.5em;
@@ -256,8 +260,9 @@ body.theme-dark {
     --text-accent-hover: #f0cf92;
     --text-error: #ea928a;
     --text-success: #9ab889;
-    --text-selection: rgba(230, 191, 122, 0.24);
+    --text-selection: rgba(200, 145, 217, 0.20);
     --text-highlight-bg: rgba(230, 191, 122, 0.28);
+    --highlight-background: rgba(117, 181, 188, 0.18);
     --text-on-accent: #2a1e1b;
 
     --interactive-accent: #e6bf7a;
@@ -268,10 +273,11 @@ body.theme-dark {
 
     --code-background: #282c34;
     --code-normal: #abb2bf;
-    --code-comment: #9da39a;
+    --code-comment: #a6aaa3;
     --code-keyword: #c891d9;
     --code-string: #b5c88d;
     --code-number: #d19a66;
+    --code-type: #75b5bc;
     --code-function: #e5c07b;
     --code-variable: #abb2bf;
     --code-operator: #d6cbc0;
@@ -279,13 +285,15 @@ body.theme-dark {
     --code-punctuation: #b8b2a8;
     --code-tag: #e6bf7a;
     --code-important: #e6bf7a;
+    --claude-code-bracket-bg: #8a6b35;
+    --claude-code-bracket-color: #f8f7f2;
     --claude-code-inline-bg: rgba(229, 229, 226, 0.06);
     --claude-code-border: rgba(203, 199, 187, 0.14);
 
     --link-color: #e6bf7a;
     --link-color-hover: #f0cf92;
     --link-external-color: #d9b77a;
-    --link-external-color-hover: #e9c98e;
+    --link-external-color-hover: #f0cf92;
 
     --blockquote-background-color: #2a2b2a;
     --blockquote-border-color: #736b5d;
@@ -347,7 +355,7 @@ body.theme-dark {
     --scrollbar-thumb-bg: rgba(203, 199, 187, 0.16);
     --scrollbar-active-thumb-bg: rgba(203, 199, 187, 0.24);
 
-    --graph-text: #8c887e;
+    --graph-text: #bbb6a8;
     --graph-line: #3d3d3a;
     --graph-node: #ddd9cd;
     --graph-node-unresolved: #55544f;
@@ -546,8 +554,7 @@ body.theme-dark {
 .markdown-rendered pre:has(> code.language-md) { --claude-code-language: "MARKDOWN"; }
 
 /* ============================================================
-   Syntax Highlighting — .cm-s-obsidian (Light mode)
-   Code blocks on dark background inside cream canvas.
+   Syntax Highlighting — .cm-s-obsidian
    ============================================================ */
 
 .cm-s-obsidian .HyperMD-codeblock-bg {
@@ -590,9 +597,12 @@ body:not(.theme-dark) .markdown-rendered pre .hljs-comment {
     font-style: italic;
 }
 
-body:not(.theme-dark) .cm-typeName,
+.cm-s-obsidian .cm-typeName,
+.markdown-rendered pre .hljs-type {
+    color: var(--code-type);
+}
+
 body:not(.theme-dark) .cm-atom,
-body:not(.theme-dark) .markdown-rendered pre .hljs-type,
 body:not(.theme-dark) .markdown-rendered pre .hljs-literal {
     color: var(--code-property);
 }
@@ -668,9 +678,7 @@ body.theme-dark .markdown-rendered pre .hljs-comment {
     font-style: italic;
 }
 
-body.theme-dark .cm-typeName,
 body.theme-dark .cm-atom,
-body.theme-dark .markdown-rendered pre .hljs-type,
 body.theme-dark .markdown-rendered pre .hljs-literal {
     color: var(--code-property);
 }
@@ -723,9 +731,11 @@ body.theme-dark .cm-quote {
     color: var(--code-string);
 }
 
-.cm-s-obsidian .HyperMD-codeblock .CodeMirror-matchingbracket {
-    color: var(--code-normal) !important;
-    background-color: rgba(255, 255, 255, 0.1);
+.cm-s-obsidian .HyperMD-codeblock .CodeMirror-matchingbracket,
+.cm-s-obsidian .HyperMD-codeblock .cm-matchingBracket,
+.cm-s-obsidian .HyperMD-codeblock .cm-matchingBracket .punctuation {
+    color: var(--claude-code-bracket-color) !important;
+    background-color: var(--claude-code-bracket-bg);
     border-radius: 2px;
 }
 
@@ -870,7 +880,7 @@ body.theme-dark .cm-quote {
 }
 
 .callout[data-callout="note"] .callout-title {
-    color: var(--interactive-accent);
+    color: var(--text-accent);
 }
 
 .callout[data-callout="info"] {
@@ -949,7 +959,7 @@ body.theme-dark .cm-quote {
 
 .markdown-rendered mark,
 .cm-highlight {
-    background-color: var(--text-selection);
+    background-color: var(--text-highlight-bg);
     color: var(--text-normal);
     border-radius: 2px;
     padding: 1px 3px;
@@ -989,7 +999,7 @@ body.theme-dark .cm-quote {
 .callout[data-callout="example"] .callout-title,
 .callout[data-callout="quote"] .callout-title,
 .callout[data-callout="cite"] .callout-title {
-    color: var(--interactive-accent);
+    color: var(--text-accent);
 }
 
 .callout[data-callout="todo"],
@@ -1043,7 +1053,7 @@ body.theme-dark .cm-quote {
 
 .callout[data-callout="important"] .callout-title,
 .callout[data-callout="caution"] .callout-title {
-    color: var(--claude-accent-amber);
+    color: var(--text-accent);
 }
 
 /* ============================================================
@@ -1174,6 +1184,11 @@ body.theme-dark .cm-quote {
 button,
 .clickable-icon {
     border-radius: var(--radius-m);
+}
+
+button.mod-cta {
+    --interactive-accent: var(--text-accent);
+    --interactive-accent-hover: var(--text-accent-hover);
 }
 
 input[type="text"],
@@ -1484,6 +1499,20 @@ select:focus,
 }
 
 @media (max-width: 600px) {
+    .markdown-rendered .el-table {
+        overflow-x: auto;
+    }
+
+    .markdown-rendered table :is(th, td),
+    .markdown-source-view .cm-table-widget table :is(th, td) {
+        padding: 8px;
+    }
+
+    .markdown-rendered table th,
+    .markdown-source-view .cm-table-widget table th {
+        min-width: 3.25em;
+    }
+
     .markdown-source-view.is-live-preview .metadata-property-key {
         width: 7em;
         min-width: 7em;

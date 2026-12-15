@@ -7,6 +7,7 @@
 # 主体背景 & 前景
 background = 2d2e2d
 foreground = ddd9cd
+minimum-contrast = 3
 
 # 光标（柔和金）
 cursor-color = e6bf7a
@@ -36,7 +37,7 @@ palette = 6=75b5bc
 palette = 7=ddd9cd
 
 # 8  Bright Black / 暖灰
-palette = 8=8c887e
+palette = 8=a6aaa3
 # 9  Bright Red
 palette = 9=f2a29a
 # 10 Bright Green

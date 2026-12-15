@@ -8,30 +8,26 @@
 # ── 自动主题切换（Claude Cream 双模式）────────────────────────
 # Light  → Claude Cream Light（暖象牙底 #f5f3e9 + 琥珀金 #b7791f）
 # Dark   → Claude Cream Dark（暖炭灰底 #2d2e2d + 柔和金 #e6bf7a）
-# 主题定义在文件末尾（Ghostty 支持内联多主题定义）
+# 将两份主题文件放入 Ghostty 的 themes 目录
 theme = light:claude-cream-light,dark:claude-cream-dark
 window-theme = auto
 
 
 # ── 字体 ──────────────────────────────────────────────────────
-# JetBrainsMono Nerd Font 连字清晰，长时间阅读 AI 输出不疲劳
 # 备选: "Fira Code", "Cascadia Code", "Monaspace Neon"
 font-family = JetBrainsMono Nerd Font Mono
 font-size = 14
-font-thicken = true
-adjust-cell-height = 35%
+font-thicken = false
+adjust-cell-height = 25%
 
 
 # ── 光标 ──────────────────────────────────────────────────────
 cursor-style = block
 cursor-style-blink = false
-selection-invert-fg-bg = true
 
 
 # ── 窗口外观 ──────────────────────────────────────────────────
-# 半透明 + 模糊营造沉浸感，亮暗模式下都好看
-background-opacity = 0.93
-background-blur-radius = 20
+background-opacity = 1
 
 window-padding-x = 8
 window-padding-y = 6
@@ -48,10 +44,9 @@ scrollback-limit = 1000000
 
 
 # ── 剪贴板与粘贴 ──────────────────────────────────────────────
-# AI 工具频繁读写剪贴板，关闭一切确认阻断
-clipboard-read = allow
+clipboard-read = ask
 clipboard-write = allow
-clipboard-paste-protection = false
+clipboard-paste-protection = true
 clipboard-trim-trailing-spaces = true
 copy-on-select = clipboard
 

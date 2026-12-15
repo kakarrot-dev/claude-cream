@@ -40,12 +40,14 @@
     --code-inline-bg: rgba(229, 229, 226, 0.06);
     --code-border: rgba(203, 199, 187, 0.14);
     --code-normal: #abb2bf;
-    --code-comment: #9da39a;
+    --code-comment: #a6aaa3;
+    --code-tag: #e6bf7a;
+    --code-selection: #49371e;
     --code-keyword: #c891d9;
     --code-string: #b5c88d;
     --code-number: #d19a66;
     --code-function: #e5c07b;
-    --code-type: #98c379;
+    --code-type: #75b5bc;
     --code-property: #98c379;
     --code-operator: #d6cbc0;
 
@@ -54,28 +56,30 @@
     --primary-color: var(--primary);
     --bg-color: var(--canvas);
     --side-bar-bg-color: var(--surface-soft);
-    --marker-color: var(--primary);
-    --source-color: var(--muted-soft);
-    --highlight-color: rgba(230, 191, 122, 0.24);
+    --marker-color: var(--text-accent);
+    --source-color: var(--muted);
+    --highlight-color: rgba(230, 191, 122, 0.28);
+    --header-span-color: var(--text-accent);
     --block-bg-color: var(--surface-soft);
     --img-shadow-color: rgba(0, 0, 0, 0.3);
 
-    --search-hit-bg-color: rgba(230, 191, 122, 0.24);
-    --search-select-bg-color: var(--primary);
-    --control-text-hover-color: var(--primary-active);
+    --search-hit-bg-color: rgba(117, 181, 188, 0.18);
+    --search-select-bg-color: #8a6b35;
+    --search-select-text-color: #f8f7f2;
+    --control-text-hover-color: var(--text-accent-hover);
     --rawblock-edit-panel-bd: var(--surface-soft);
     --item-hover-bg-color: var(--surface-cream-strong);
     --active-file-bg-color: var(--surface-cream-strong);
     --active-file-text-color: var(--ink);
     --code-block-bg-color: var(--surface-code);
     --code-block-text-color: var(--code-normal);
-    --select-text-bg-color: rgba(230, 191, 122, 0.24);
+    --select-text-bg-color: rgba(200, 145, 217, 0.20);
     --select-text-font-color: var(--ink);
     --cursor-color: var(--primary);
     --border-color: var(--hairline);
     --window-border: 1px solid var(--hairline);
-    --md-char-color: var(--muted-soft);
-    --meta-content-color: var(--muted-soft);
+    --md-char-color: var(--muted);
+    --meta-content-color: var(--muted);
 }
 
 /* ============================================================
@@ -97,7 +101,7 @@
 .cm-s-inner .cm-string { color: var(--code-string) !important; }
 .cm-s-inner .cm-string-2 { color: var(--code-string) !important; }
 .cm-s-inner .cm-comment { color: var(--code-comment) !important; font-style: italic; }
-.cm-s-inner .cm-tag { color: var(--code-type) !important; }
+.cm-s-inner .cm-tag { color: var(--code-tag) !important; }
 .cm-s-inner .cm-attribute { color: var(--code-property) !important; }
 .cm-s-inner .cm-meta { color: var(--code-operator) !important; }
 .cm-s-inner .cm-header { color: var(--code-keyword) !important; }

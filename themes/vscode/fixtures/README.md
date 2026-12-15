@@ -23,3 +23,9 @@ line.
 Also inspect Command Palette, Quick Input, a notification, Git Diff, Terminal,
 Peek Definition or Debug. Current line, selection, word highlight, bracket
 match and find match must remain distinguishable.
+
+Search for `theme` in `visual-test.py` with case sensitivity off. Compare the
+current match with the other matches, then close Find and select the three
+lines starting at `if asset is None`. Check the text while focused and after
+moving focus to the sidebar. In both high contrast modes, inspect the selected
+text itself. In Dark Dimmed, also check the number on the `version` line.
