@@ -47,6 +47,7 @@ __pycache__/
 !/markdown-showcase.md
 !/README.md
 !/README.zh-CN.md
+!/changelog.md
 !/AGENTS.md
 !/CLAUDE.md
 !/.gitignore

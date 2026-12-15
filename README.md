@@ -1,120 +1,39 @@
 <div align="center">
-  <img src="img/brand/logo.svg" width="88" height="88" alt="Claude Cream Logo" />
+  <img src="img/brand/logo.svg" width="76" height="76" alt="" />
   <h1>Claude Cream</h1>
-  <p><b>Warm ivory and charcoal themes for coding, writing, and the terminal.</b></p>
+  <p>Warm ivory by day, charcoal by night. One palette for code, notes, and the terminal.</p>
   <p>
-    <a href="tokens/tokens.json"><img src="https://img.shields.io/badge/Palette-Ivory%20%2B%20Amber-b7791f?style=flat-square&amp;labelColor=403d36" alt="Ivory and amber palette" /></a>
-    <img src="https://img.shields.io/badge/Mode-Light%20%2B%20Dark-2c6f75?style=flat-square&amp;labelColor=403d36" alt="Light and dark modes" />
-    <img src="https://img.shields.io/badge/Assets-8%20families-29271d?style=flat-square&amp;labelColor=403d36" alt="8 asset families" />
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4b6f3d?style=flat-square&amp;labelColor=403d36" alt="MIT License" /></a>
+    <a href="README.zh-CN.md">简体中文</a> ·
+    <a href="#install">Install</a> ·
+    <a href="#interface-preview">Preview</a> ·
+    <a href="#design-tokens">Design tokens</a> ·
+    <a href="changelog.md">Changelog</a>
   </p>
-  <p><a href="README.zh-CN.md">中文版</a> · <a href="#install">Install</a> · <a href="#interface-preview">Screenshots</a> · <a href="#design-tokens">Design tokens</a></p>
-</div>
-
-<br/>
-
-<div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/brand/banner-en-dark.svg" />
-    <img src="img/brand/banner-en-light.svg" width="1000" alt="Choose a Claude Cream theme, install it locally and compare text and code in both modes" />
+    <img src="img/brand/banner-en-light.svg" width="1000" alt="Pick a theme, install it locally, then compare text, code and selections in both modes." />
   </picture>
 </div>
 
-## Pick a tool
-
-Install just the theme you need. Six tool families share the same [design tokens](tokens/tokens.json). To compare prose, tables, and code in both modes, open the [Markdown sample](markdown-showcase.md) and check the [screenshots](#interface-preview).
-
-| Use | Themes and setup | Files to use |
-| --- | --- | --- |
-| Coding assistant | [Codex](themes/codex/README.md) | Import the contents of the Light and Dark `.theme` files separately |
-| Code editors | [Cursor / VS Code](themes/vscode/README.md) · [Zed](themes/zed/README.md) | One five-mode extension for Cursor and VS Code, one theme family JSON file for Zed |
-| Writing and notes | [Typora](themes/typora/README.md) · [Obsidian](themes/obsidian/README.md) | Two stylesheets and a hidden base stylesheet for Typora, the full theme directory for Obsidian |
-| Terminal | [Ghostty](themes/ghostty/README.md) | Copy both theme files and select them in your existing config |
-
-Two other collections stand on their own. [Website](themes/website/README.md) preserves an earlier blog palette. [Image Generation](themes/image-generation/README.md) covers illustrations, avatars, wallpapers, and Xiaohongshu covers.
-
-## Interface Preview
-
-Images in this section are real client screenshots. Light is shown on the left and Dark on the right. Project sidebars, personal paths, and account details have been cropped out.
-
-### Codex
-
-![Claude Cream Light and Dark themes in Codex](img/screenshots/codex-light-dark.png)
-
-### Cursor / VS Code
-
-![Claude Cream Light and Dark themes in Cursor and VS Code](img/screenshots/cursor-vscode-light-dark.png)
-
-### Zed
-
-![Claude Cream Light and Dark themes in Zed](img/screenshots/zed-light-dark.png)
-
-### Typora
-
-![Claude Cream Light and Dark themes in Typora](img/screenshots/typora-light-dark.png)
-
-### Obsidian
-
-![Claude Cream Light and Dark themes in Obsidian](img/screenshots/obsidian-light-dark.png)
-
-### Ghostty
-
-![Claude Cream Light and Dark themes in Ghostty](img/screenshots/ghostty-light-dark.png)
-
-## XHS Cover Examples
-
-Two AI-generated concept covers from XHS Studio, using warm ivory, charcoal, and amber. Lettering participates in the scene: “停” (stop) becomes a physical focal point, while “先别跑” (hold off on running) echoes the starting-line action. See the [XHS cover guidelines](themes/image-generation/xhs-cover-guidelines.md).
-
-| Lettering as a scene element | Dialogue and action |
-| --- | --- |
-| ![XHS cover with a large amber stop character, a brush, and paper runners](img/xhs/workflow-stop-block-v1.png) | ![XHS cover pairing bold dialogue lettering with paper runners at a starting line](img/xhs/workflow-stop-dialogue-v1.png) |
-
-## What's Inside
-
-```
-claude-cream/
-├── themes/
-│   ├── codex/               # Importable Codex Light + Dark themes
-│   ├── typora/              # Light + Dark Markdown writing theme
-│   ├── obsidian/            # Dual-mode knowledge-base theme
-│   ├── ghostty/             # Terminal palettes + Ghostty config
-│   ├── vscode/              # Five Cursor / VS Code themes
-│   ├── zed/                 # Zed Light + Dark local theme
-│   ├── website/             # Website Light + Dark color theme
-│   └── image-generation/    # Illustration, avatar, wallpaper, and XHS cover guides
-├── img/
-│   ├── brand/               # Project logo and banner
-│   ├── screenshots/         # Real Light / Dark client screenshots
-│   └── xhs/                 # AI-generated XHS concept cover examples
-├── tokens/                  # Shared design tokens, single source of truth
-└── scripts/                 # Dependency-free cross-platform validation
-```
-
-### Design Tokens
-
-On warm ivory (`#f5f3e9`), controls use amber (`#b7791f`) and inline links use a deeper shade (`#8a5a12`). In dark mode, the canvas switches to charcoal (`#2d2e2d`) and accents brighten to `#e6bf7a`. See the [token mapping guide](tokens/README.md).
-
-| Group | Description |
-|---|---|
-| `colors.light` / `colors.dark` | 28 semantic color variables per mode |
-| `editor.*` | Five-mode editor surfaces, states, focus, selection, and Diff |
-| `typography` | Font stacks, sizes, line heights |
-| `spacing` / `rounded` | 8 spacing steps + 6 border-radius steps |
-| `syntax.*` | Five-mode syntax highlighting tokens |
-
-`tokens/tokens.json` drives Codex, Cursor / VS Code, Zed, Typora, Obsidian, and Ghostty through manual mapping. `themes/website` is a separately managed snapshot of the blog palette, while `themes/image-generation` turns that website language into reusable image-generation rules.
-
 ## Install
 
-Run the commands for your tool from the repository root. Switch between light and dark modes to check links, selections, and syntax highlighting.
+[Download the main branch](https://github.com/kakarrot-dev/claude-cream/archive/refs/heads/main.zip) or clone the repository. Each theme works offline and installs independently. Back up any files you have customized before updating.
 
-### Codex
+| App and guide | What to install | How to enable it |
+| --- | --- | --- |
+| [Codex](themes/codex/README.md) | Copy the full line from each file, including `codex-theme-v1:` | In Settings → Appearance, import [Light](themes/codex/claude-cream-light.theme) and [Dark](themes/codex/claude-cream-dark.theme) separately |
+| [Cursor / VS Code](themes/vscode/README.md) | The [extension folder](themes/vscode) with all five modes | Run `Developer: Reload Window`, then choose `Claude Cream` in `Preferences: Color Theme` |
+| [Zed](themes/zed/README.md) | One [theme family](themes/zed/claude-cream.json) with both modes | Choose `Claude Cream Light` or `Claude Cream Dark` in the theme selector |
+| [Typora](themes/typora/README.md) | All three [CSS files](themes/typora), including `.claude-theme-base.css` | Save your work, restart Typora and choose `Claude Theme` or `Claude Theme Dark` |
+| [Obsidian](themes/obsidian/README.md) | The [theme folder](themes/obsidian) inside each vault | Choose `Claude Cream` under Settings → Appearance → Themes |
+| [Ghostty](themes/ghostty/README.md) | Both [terminal palettes](themes/ghostty) | Add the theme line below to your existing config and reload Ghostty |
 
-Import the complete contents of [`themes/codex/claude-cream-light.theme`](themes/codex/claude-cream-light.theme) and [`themes/codex/claude-cream-dark.theme`](themes/codex/claude-cream-dark.theme) into their matching sections under Codex → Settings → Appearance. See [`themes/codex/README.md`](themes/codex/README.md) for details.
+<details>
+<summary><b>Copy commands for macOS and Linux</b></summary>
 
-### Cursor / VS Code
+Run only the block for your app from the repository root. The linked guides include Windows paths where supported.
 
-For Cursor on macOS or Linux, use the path below. For VS Code, replace `.cursor` with `.vscode`.
+**Cursor / VS Code** · For VS Code, replace `.cursor` with `.vscode`. When updating, reuse your existing extension folder. Its top level should contain `package.json`.
 
 ```bash
 THEME="$HOME/.cursor/extensions/kakarrot.claude-cream-1.0.0"
@@ -122,128 +41,111 @@ mkdir -p "$THEME"
 cp -R themes/vscode/. "$THEME/"
 ```
 
-Run `Developer: Reload Window`, then select one of the five Claude Cream themes from `Preferences: Color Theme`. The GitHub download, VS Code, Windows, update, and validation instructions are in [`themes/vscode/README.md`](themes/vscode/README.md). No npm, `.vsix`, or marketplace installation is required.
-
-### Zed
+**Zed**
 
 ```bash
 mkdir -p "$HOME/.config/zed/themes"
 cp themes/zed/claude-cream.json "$HOME/.config/zed/themes/"
 ```
 
-Open Zed's Theme Selector and choose `Claude Cream Light` or `Claude Cream Dark`. System-mode settings and Windows installation are documented in [`themes/zed/README.md`](themes/zed/README.md).
-
-### Typora
+**Typora** · On Linux use `$HOME/.config/Typora/themes`. Keep the hyphens in the filenames.
 
 ```bash
-# macOS
-cp themes/typora/*.css themes/typora/.claude-theme-base.css \
-  "$HOME/Library/Application Support/abnerworks.Typora/themes/"
+THEME="$HOME/Library/Application Support/abnerworks.Typora/themes"
+mkdir -p "$THEME"
+cp themes/typora/*.css themes/typora/.claude-theme-base.css "$THEME/"
 ```
 
-Windows: `%APPDATA%\Typora\themes\` &middot; Linux: `~/.config/Typora/themes/`
-
-> Theme file names must use **hyphens** — Typora rejects underscores.
->
-> Save open documents and restart Typora manually after copying the files.
-
-### Obsidian
+**Obsidian** · Replace the example path with an existing vault. The folder name must match the name in `manifest.json`, including the space.
 
 ```bash
 VAULT="/path/to/your/vault"
-mkdir -p "$VAULT/.obsidian/themes/Claude Cream"
-cp -R themes/obsidian/. "$VAULT/.obsidian/themes/Claude Cream/"
+THEME="$VAULT/.obsidian/themes/Claude Cream"
+mkdir -p "$THEME"
+cp -R themes/obsidian/. "$THEME/"
 ```
 
-Then: Settings &rarr; Appearance &rarr; Themes &rarr; Claude Cream. Dark mode follows Obsidian's native toggle.
-
-Works with the [Style Settings](obsidian://show-plugin?id=obsidian-style-settings) plugin for extra customization.
-
-### Ghostty
+**Ghostty**
 
 ```bash
 mkdir -p "$HOME/.config/ghostty/themes"
-cp themes/ghostty/claude-cream-light themes/ghostty/claude-cream-dark \
-  "$HOME/.config/ghostty/themes/"
+cp themes/ghostty/claude-cream-light themes/ghostty/claude-cream-dark "$HOME/.config/ghostty/themes/"
 ```
 
-Add this line to your existing `~/.config/ghostty/config`, then restart Ghostty:
+Set the following line in your active Ghostty config. The optional [full configuration](themes/ghostty/config.ghostty) also changes shortcuts and clipboard behavior. Merge only the settings you want.
 
 ```ini
 theme = light:claude-cream-light,dark:claude-cream-dark
 ```
 
-The optional [`config.ghostty`](themes/ghostty/config.ghostty) is a complete opinionated configuration. Review and merge the settings you want instead of replacing your existing config.
+</details>
 
-### Website
+<details>
+<summary>Compatibility and fonts</summary>
 
-Import the standalone color theme into a website stylesheet:
+- Codex needs custom theme import. The editor extension targets VS Code API 1.85 or later. Separate text colors for search matches require 1.90 or later. Zed uses theme schema `v0.2.0`.
+- The writing and terminal themes target Typora 1.5+, Obsidian 1.4.0+ and Ghostty 1.0+. For terminal glyphs, use JetBrainsMono Nerd Font Mono from [Nerd Fonts](https://www.nerdfonts.com/font-downloads).
+- The standalone website palette uses CSS `color-mix()`.
 
-```css
-@import "./themes/website/theme.css";
-```
+</details>
 
-Switch modes with `html[data-theme="light"]` and `html[data-theme="dark"]`. See [`themes/website/README.md`](themes/website/README.md) for scope and source.
+## Interface preview
 
-### Image Generation
+### Writing and notes
 
-Use [`themes/image-generation/illustration-prompt-template.md`](themes/image-generation/illustration-prompt-template.md) with [`themes/image-generation/style.json`](themes/image-generation/style.json) to create covers and editorial images that match the website. The same directory also includes prompts for [personal social avatars](themes/image-generation/avatar-prompt-template.md) and [desktop or mobile wallpapers](themes/image-generation/wallpaper-prompt-template.md).
+Open the [Markdown sample](markdown-showcase.md) in both apps. Select part of a highlighted sentence, search for the same words, then narrow the window to check table scrolling. These previews render the current CSS in a browser, with Light on the left and Dark on the right.
 
-For Xiaohongshu (XHS) covers, follow the [cover guidelines](themes/image-generation/xhs-cover-guidelines.md): design accurate copy and imagery together, keep the Claude Cream palette, and inspect both the full image and a thumbnail. XHS covers may include generated lettering; website illustrations remain text-free.
+| [Typora · full size](img/typora-reading-preview.png) | [Obsidian · full size](img/obsidian-reading-preview.png) |
+| --- | --- |
+| ![Typora headings, highlighted prose, and code in light and dark modes](img/typora-reading-preview.png) | ![Obsidian notes, callouts, and code in light and dark modes](img/obsidian-reading-preview.png) |
 
-The guide and the two [cover examples](#xhs-cover-examples) are available on the [XHS cover guidelines branch](https://github.com/kakarrot-dev/claude-cream/tree/codex/xhs-cover-guidelines). They were added after the first stable release, [v1.0.0](https://github.com/kakarrot-dev/claude-cream/releases/tag/v1.0.0).
+### Code and terminal
 
-Each theme folder contains its own README with installation, mapping, and validation notes.
+Start with **Claude Cream** or **Claude Cream Dark**. For a quieter dark palette, try **Dark Dimmed**. Both light and dark modes also have a **High Contrast** variant. The comparison below uses Cursor’s TextMate grammars. Language services can change the colors you see in an editor.
 
-## Validate
+In the [TypeScript sample](themes/vscode/fixtures/visual-test.ts#L19-L24), compare the search match on line 20, the current line at 22 and the selected expression on line 23.
 
-Run the dependency-free cross-platform checks after changing tokens or themes:
+![The same code in all five Cursor and VS Code modes](img/editor-syntax-preview.png)
+
+Try the [editor samples](themes/vscode/fixtures/README.md) to compare search results, selections and diffs. In Ghostty, run the [16-color test](themes/ghostty/README.md#验证) to check foregrounds, backgrounds and reverse video.
+
+<details>
+<summary>Earlier client screenshots</summary>
+
+These captures predate the latest changes to reading width, window opacity and selections.
+
+[Codex](img/screenshots/codex-light-dark.png) · [Cursor / VS Code](img/screenshots/cursor-vscode-light-dark.png) · [Zed](img/screenshots/zed-light-dark.png) · [Typora](img/screenshots/typora-light-dark.png) · [Obsidian](img/screenshots/obsidian-light-dark.png) · [Ghostty](img/screenshots/ghostty-light-dark.png)
+
+</details>
+
+## Design tokens
+
+The light canvas is warm ivory (`#f5f3e9`). Cursors and focus rings use amber (`#b7791f`), while links use a deeper shade (`#8a5a12`) for contrast. On charcoal (`#2d2e2d`), the accent brightens to `#e6bf7a`. The preferred fonts are PingFang SC for Chinese prose and [JetBrains Mono](https://www.jetbrains.com/mono/) for code, with local fallbacks.
+
+To change a theme, edit [the shared tokens](tokens/tokens.json) first. Follow the [mapping guide](tokens/README.md) to update the affected files in both modes by hand. Run the checks below with Python 3, Bash, `jq` and Git, then inspect the samples in the target app.
 
 ```bash
 python3 scripts/validate.py
 git diff --check
 ```
 
-## Design Principles
+## Website and artwork
 
-1. **Warm over cool** &mdash; deliberate warmth; no sterile gray or cold white
-2. **Serif restraint** &mdash; PingFang SC carries enough character; avoids serif font fallback issues on Windows/Linux
-3. **Local-first** &mdash; all assets work offline; no paid fonts, no cloud dependencies
-4. **Clear sources of truth** &mdash; shared editor and terminal tokens stay in `tokens/`; Website and Image Generation keep their own documented sources
-5. **Minimal customization** &mdash; expose only what matters: page width, font size, accent color
+The [website palette](themes/website/README.md) is an independent snapshot of the blog colors. Import [theme.css](themes/website/theme.css) and switch the root element’s `data-theme` between `light` and `dark`.
 
-## Requirements
+The [image guides](themes/image-generation/README.md) cover [illustrations](themes/image-generation/illustration-prompt-template.md), [avatars](themes/image-generation/avatar-prompt-template.md) and [wallpapers](themes/image-generation/wallpaper-prompt-template.md). Website illustrations leave room for a separate headline. [Xiaohongshu covers](themes/image-generation/xhs-cover-guidelines.md) incorporate lettering into the scene.
 
-| Platform | Minimum | Notes |
-|---|---|---|
-| Codex | Supports custom theme import | Import Light and Dark separately |
-| Typora | 1.5+ | Windows / macOS / Linux |
-| Obsidian | 1.4.0+ | All platforms |
-| Ghostty | 1.0+ | macOS / Linux |
-| Cursor / VS Code | VS Code API 1.85+ | Shared theme extension |
-| Zed | Supports local themes schema v0.2.0 | Light + Dark in one theme family |
-| Website theme | Modern browser | Requires `color-mix()` support |
-| macOS | 12+ | PingFang SC system font |
+<details>
+<summary>Two AI-generated Xiaohongshu cover studies</summary>
 
-**Fonts**:
-- Prose: PingFang SC (built into macOS; system fallback on Windows/Linux)
-- Code: JetBrainsMono Nerd Font Mono (install locally; [Nerd Fonts](https://www.nerdfonts.com/font-downloads) recommended)
+| A character as an obstacle | Dialogue at the starting line |
+| --- | --- |
+| ![Paper runners approaching a large amber 停 character](img/xhs/workflow-stop-block-v1.png) | ![The words 先别跑 above paper runners waiting to start](img/xhs/workflow-stop-dialogue-v1.png) |
 
-## Contributing
+</details>
 
-This is a personal config project, so PRs are reviewed selectively. Issues and design discussions are welcome.
+## Credits and license
 
-## License
+Inspired by [Claude](https://claude.com), [Claude Warm](https://github.com/amm10090/claude-warm-obsidian-theme), [Lapis](https://github.com/YiNNx/typora-theme-lapis), [Minimal](https://github.com/kepano/obsidian-minimal) and [GitHub’s VS Code themes](https://github.com/primer/github-vscode-theme).
 
-MIT &mdash; see [LICENSE](./LICENSE).
-
-## Credits
-
-- Visual system inspired by [Anthropic Claude](https://claude.com)
-- Reference themes: [amm10090/claude-warm-obsidian-theme](https://github.com/amm10090/claude-warm-obsidian-theme) &middot; [YiNNx/typora-theme-lapis](https://github.com/YiNNx/typora-theme-lapis) &middot; [kepano/obsidian-minimal](https://github.com/kepano/obsidian-minimal) &middot; [primer/github-vscode-theme](https://github.com/primer/github-vscode-theme)
-- Font: [JetBrains Mono](https://www.jetbrains.com/mono/) (OFL 1.1)
-- The README logo and diagrams use the [Claude Cream palette](tokens/tokens.json).
-
----
-
-Made with &#x2615; + amber by [KAKARROT](https://github.com/kakarrot-dev)
+[MIT license](LICENSE) · [KAKARROT](https://github.com/kakarrot-dev) · [Report an issue](https://github.com/kakarrot-dev/claude-cream/issues)
