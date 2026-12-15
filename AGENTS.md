@@ -133,40 +133,19 @@ Design Tokens（JSON）→ Cursor / VS Code Theme JSON、Zed Theme JSON、Typora
 暂无
 ```
 
-### 集成或端到端测试
+### 主题静态验证
+
+在仓库根目录运行全平台检查，无需安装主题。
 
 ```bash
-# Typora（macOS 示例）
-cp themes/typora/*.css themes/typora/.claude-theme-base.css \
-  "$HOME/Library/Application Support/abnerworks.Typora/themes/"
-
-# Obsidian（按本机 vault 路径调整）
-cp -R themes/obsidian "$HOME/Dev/obsidian-wiki/.obsidian/themes/Claude Cream"
-
-# Ghostty
-mkdir -p "$HOME/.config/ghostty/themes"
-cp themes/ghostty/config.ghostty "$HOME/.config/ghostty/config"
-cp themes/ghostty/claude-cream-light themes/ghostty/claude-cream-dark \
-  "$HOME/.config/ghostty/themes/"
-
-# Cursor（macOS / Linux）
-mkdir -p "$HOME/.cursor/extensions"
-rm -rf "$HOME/.cursor/extensions/kakarrot.claude-cream-0.2.0"
-cp -R themes/vscode "$HOME/.cursor/extensions/kakarrot.claude-cream-0.2.0"
-
-# Cursor / VS Code 主题静态验证
-themes/vscode/scripts/validate-theme.sh
-
-# 全平台主题静态验证
 python3 scripts/validate.py
-
-# Zed（macOS / Linux）
-mkdir -p "$HOME/.config/zed/themes"
-cp themes/zed/claude-cream.json "$HOME/.config/zed/themes/"
-
-# Zed 主题静态验证
-jq empty themes/zed/claude-cream.json
 ```
+
+单独检查 Cursor / VS Code 可运行 `themes/vscode/scripts/validate-theme.sh`，检查 Zed 主题的 JSON 语法可运行 `jq empty themes/zed/claude-cream.json`。
+
+### 客户端验证
+
+按[安装指南](README.zh-CN.md#安装)只安装需要验证的主题，更新前备份自定义文件。Cursor / VS Code 更新时沿用已有扩展目录。打开客户端，切换明暗模式并对照[界面预览](README.zh-CN.md#界面预览)检查效果。
 
 ### Lint
 
@@ -873,7 +852,7 @@ Git：
 | Codex | 将 `themes/codex/*.theme` 的完整内容分别导入浅色与深色主题 |
 | Typora | `cp` 主题 CSS 到各系统 Typora themes 目录 |
 | Obsidian | `cp -R themes/obsidian` 到目标 vault 的 `.obsidian/themes/Claude Cream` |
-| Ghostty | `cp` config 与 light/dark 主题到 `~/.config/ghostty/` |
+| Ghostty | 按[安装指南](themes/ghostty/README.md#安装)复制两份色板到 `~/.config/ghostty/themes/`，只在现有配置中更新 `theme`，保留其他设置 |
 | Cursor / VS Code | 从 GitHub 下载后复制 `themes/vscode` 到对应 `extensions/kakarrot.claude-cream-<version>` |
 | Zed | `cp themes/zed/claude-cream.json` 到 `~/.config/zed/themes/` |
 
