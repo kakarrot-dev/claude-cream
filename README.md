@@ -3,6 +3,13 @@
   <h1>Claude Cream</h1>
   <p>Warm ivory by day, charcoal by night. One palette for code, notes, and the terminal.</p>
   <p>
+    <a href="https://github.com/kakarrot-dev/claude-cream/tags"><img src="https://img.shields.io/github/v/tag/kakarrot-dev/claude-cream?sort=semver&amp;label=Version&amp;style=flat-square&amp;labelColor=403d36&amp;color=8a5a12" alt="Latest version" /></a>
+    <a href="tokens/tokens.json"><img src="https://img.shields.io/badge/Palette-Ivory%20%2B%20Amber-b7791f?style=flat-square&amp;labelColor=403d36" alt="Ivory and amber palette" /></a>
+    <a href="#interface-preview"><img src="https://img.shields.io/badge/Mode-Light%20%2B%20Dark-2c6f75?style=flat-square&amp;labelColor=403d36" alt="Light and dark modes" /></a>
+    <a href="themes"><img src="https://img.shields.io/badge/Assets-8%20families-29271d?style=flat-square&amp;labelColor=403d36" alt="8 asset families" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4b6f3d?style=flat-square&amp;labelColor=403d36" alt="MIT License" /></a>
+  </p>
+  <p>
     <a href="README.zh-CN.md">简体中文</a> ·
     <a href="#install">Install</a> ·
     <a href="#interface-preview">Preview</a> ·

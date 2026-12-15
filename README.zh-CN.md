@@ -3,6 +3,13 @@
   <h1>Claude Cream</h1>
   <p>白天用暖象牙，夜晚用炭灰。让代码、笔记和终端共享一套配色。</p>
   <p>
+    <a href="https://github.com/kakarrot-dev/claude-cream/tags"><img src="https://img.shields.io/github/v/tag/kakarrot-dev/claude-cream?sort=semver&amp;label=Version&amp;style=flat-square&amp;labelColor=403d36&amp;color=8a5a12" alt="最新版本" /></a>
+    <a href="tokens/tokens.json"><img src="https://img.shields.io/badge/Palette-Ivory%20%2B%20Amber-b7791f?style=flat-square&amp;labelColor=403d36" alt="暖象牙与琥珀金配色" /></a>
+    <a href="#界面预览"><img src="https://img.shields.io/badge/Mode-Light%20%2B%20Dark-2c6f75?style=flat-square&amp;labelColor=403d36" alt="浅色与深色模式" /></a>
+    <a href="themes"><img src="https://img.shields.io/badge/Assets-8%20families-29271d?style=flat-square&amp;labelColor=403d36" alt="8 类主题与素材" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4b6f3d?style=flat-square&amp;labelColor=403d36" alt="MIT 许可" /></a>
+  </p>
+  <p>
     <a href="README.md">English</a> ·
     <a href="#安装">安装</a> ·
     <a href="#界面预览">界面预览</a> ·
