@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">Claude Cream · Pick a theme → Install locally → Try both modes</title>
+  <desc id="desc">Compare Light and Dark. Import or copy theme files. Check text, code and selections</desc>
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="7" height="7" fill="#2d2e2d"/>
+      <path d="M0 0v7" stroke="#8c887e" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="340" rx="20" fill="#2d2e2d"/>
+  <g stroke-linecap="round" stroke-linejoin="round" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <path d="M337 113h128m264 0h128" fill="none" stroke="#8c887e" stroke-dasharray="2 9" stroke-width="3"/>
+    <path d="m461 105 12 8-12 8m392-16 12 8-12 8" fill="none" stroke="#e6bf7a" stroke-width="4"/>
+    <g transform="translate(208 113)">
+      <g transform="translate(-20 47)">
+        <g transform="rotate(-46)">
+        <rect x="-24" y="-120" width="48" height="142" rx="7" fill="#2a2b2a" stroke="#e9e6dc" stroke-width="4"/>
+        <rect x="-16" y="-110" width="32" height="34" rx="2" fill="#75b5bc"/>
+        <rect x="-16" y="-71" width="32" height="31" rx="2" fill="#e6bf7a"/>
+        <rect x="-16" y="-35" width="32" height="18" rx="2" fill="url(#hatch)"/>
+      </g>
+        <g transform="rotate(0)">
+        <rect x="-24" y="-120" width="48" height="142" rx="7" fill="#2a2b2a" stroke="#e9e6dc" stroke-width="4"/>
+        <rect x="-16" y="-110" width="32" height="34" rx="2" fill="#e6bf7a"/>
+        <rect x="-16" y="-71" width="32" height="31" rx="2" fill="#e9e6dc"/>
+        <rect x="-16" y="-35" width="32" height="18" rx="2" fill="url(#hatch)"/>
+      </g>
+        <g transform="rotate(46)">
+        <rect x="-24" y="-120" width="48" height="142" rx="7" fill="#2a2b2a" stroke="#e9e6dc" stroke-width="4"/>
+        <rect x="-16" y="-110" width="32" height="34" rx="2" fill="#e9e6dc"/>
+        <rect x="-16" y="-71" width="32" height="31" rx="2" fill="#75b5bc"/>
+        <rect x="-16" y="-35" width="32" height="18" rx="2" fill="url(#hatch)"/>
+      </g>
+      </g>
+      <circle cx="-20" cy="47" r="7" fill="#e9e6dc"/>
+      <g transform="translate(76 -12) rotate(45)">
+        <path d="M0-10v-12M9-7l10-10M14 3h12" fill="none" stroke="#e6bf7a" stroke-width="4"/>
+      </g>
+    </g>
+    <text x="208" y="248" font-weight="650" font-size="35" fill="#e9e6dc">Pick a theme</text>
+    <text x="208" y="291" font-size="23" fill="#bbb6a8">Compare Light and Dark</text>
+    <g transform="translate(600 113)">
+      <path d="M-73-25V65H73V-18H-4L-24-39H-73Z" fill="#e6bf7a" stroke="#e9e6dc" stroke-width="4"/>
+      <path d="M-91-5H91L73 65H-73Z" fill="#2a2b2a" stroke="#e9e6dc" stroke-width="4"/>
+      <path d="M-64 38h128v19h-128Z" fill="url(#hatch)"/>
+      <path d="M-12-65H12V-23H36L0 16-36-23H-12Z" fill="#75b5bc" stroke="#e9e6dc" stroke-width="4"/>
+      <path d="M-32 35h64" fill="none" stroke="#e9e6dc" stroke-width="5"/>
+    </g>
+    <text x="600" y="248" font-weight="650" font-size="35" fill="#e9e6dc">Install locally</text>
+    <text x="600" y="291" font-size="23" fill="#bbb6a8">Import or copy theme files</text>
+    <g transform="translate(992 113)">
+      <rect x="-78" y="-52" width="168" height="121" rx="8" fill="url(#hatch)"/>
+      <rect x="-87" y="-61" width="174" height="122" rx="9" fill="#2a2b2a" stroke="#e9e6dc" stroke-width="4"/>
+      <path d="M0-61H77Q87-61 87-50V50Q87 61 78 61H0Z" fill="#e9e6dc"/>
+      <circle cx="-42" cy="0" r="18" fill="#e6bf7a"/>
+      <g transform="rotate(0 -42 0)">
+        <path d="M-42-28v-8" fill="none" stroke="#e6bf7a" stroke-width="4"/>
+      </g>
+      <g transform="rotate(45 -42 0)">
+        <path d="M-42-28v-8" fill="none" stroke="#e6bf7a" stroke-width="4"/>
+      </g>
+      <g transform="rotate(90 -42 0)">
+        <path d="M-42-28v-8" fill="none" stroke="#e6bf7a" stroke-width="4"/>
+      </g>
+      <g transform="rotate(135 -42 0)">
+        <path d="M-42-28v-8" fill="none" stroke="#e6bf7a" stroke-width="4"/>
+      </g>
+      <g transform="rotate(180 -42 0)">
+        <path d="M-42-28v-8" fill="none" stroke="#e6bf7a" stroke-width="4"/>
+      </g>
+      <g transform="rotate(225 -42 0)">
+        <path d="M-42-28v-8" fill="none" stroke="#e6bf7a" stroke-width="4"/>
+      </g>
+      <g transform="rotate(270 -42 0)">
+        <path d="M-42-28v-8" fill="none" stroke="#e6bf7a" stroke-width="4"/>
+      </g>
+      <g transform="rotate(315 -42 0)">
+        <path d="M-42-28v-8" fill="none" stroke="#e6bf7a" stroke-width="4"/>
+      </g>
+      <path d="M39-31Q25 16 71 12C54 47 1 26 16-12Q22-27 39-31Z" fill="#2d2e2d"/>
+    </g>
+    <text x="992" y="248" font-weight="650" font-size="35" fill="#e9e6dc">Try both modes</text>
+    <text x="992" y="291" font-size="23" fill="#bbb6a8">Check text, code and selections</text>
+  </g>
+</svg>

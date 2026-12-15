@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Claude Cream">
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="#f5f3e9" stroke="#29271d" stroke-width="3"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 46 50 24H100V104H28Z" fill="#f8f7f2" stroke="#29271d" stroke-width="6"/>
+    <path d="M28 46H50V104H28Z" fill="#29271d"/>
+    <path d="M50 22V46H26Z" fill="#b7791f"/>
+    <path d="M74 54V79H42" stroke="#29271d" stroke-width="6"/>
+    <path d="M50 79H41V90" stroke="#f5f3e9" stroke-width="5"/>
+    <circle cx="74" cy="54" r="13" fill="#b7791f" stroke="#29271d" stroke-width="4"/>
+  </g>
+</svg>

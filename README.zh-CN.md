@@ -1,33 +1,37 @@
-<p align="center">
-  <img src="img/brand/logo.png" width="112" alt="Claude Cream Logo">
-</p>
+<div align="center">
+  <img src="img/brand/logo.svg" width="88" height="88" alt="Claude Cream Logo" />
+  <h1>Claude Cream</h1>
+  <p><b>给编辑器、笔记和终端配一套暖象牙与炭灰主题。</b></p>
+  <p>
+    <a href="tokens/tokens.json"><img src="https://img.shields.io/badge/Palette-Ivory%20%2B%20Amber-b7791f?style=flat-square&amp;labelColor=403d36" alt="Ivory and amber palette" /></a>
+    <img src="https://img.shields.io/badge/Mode-Light%20%2B%20Dark-2c6f75?style=flat-square&amp;labelColor=403d36" alt="Light and dark modes" />
+    <img src="https://img.shields.io/badge/Assets-8%20families-29271d?style=flat-square&amp;labelColor=403d36" alt="8 asset families" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4b6f3d?style=flat-square&amp;labelColor=403d36" alt="MIT License" /></a>
+  </p>
+  <p><a href="README.md">English</a> · <a href="#安装">安装</a> · <a href="#界面预览">实机预览</a> · <a href="#设计-token">设计 Token</a></p>
+</div>
 
-<h1 align="center">Claude Cream</h1>
+<br/>
 
-<p align="center">
-  <img src="img/brand/banner.png" width="100%" alt="Claude Cream 项目横幅">
-</p>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/brand/banner-dark.svg" />
+    <img src="img/brand/banner-light.svg" width="1000" alt="选择 Claude Cream 主题，安装到本地，切换外观检查文字与代码" />
+  </picture>
+</div>
 
-[![Palette](https://img.shields.io/badge/palette-warm_ivory_+_amber-b7791f)](https://github.com/kakarrot-dev/claude-cream)
-[![Mode](https://img.shields.io/badge/mode-light_+_dark-2d2e2d)](https://github.com/kakarrot-dev/claude-cream)
-[![Font](https://img.shields.io/badge/font-PingFang_SC_+_JetBrains_Mono-3d3d3a)](https://github.com/kakarrot-dev/claude-cream)
-[![Themes](https://img.shields.io/badge/themes-8_families-dccebf)](#目录结构)
-[![Codex](https://img.shields.io/badge/Codex-light_+_dark-e6bf7a)](themes/codex/README.md)
-[![License](https://img.shields.io/badge/license-MIT-b7791f)](./LICENSE)
+## 选一个常用工具开始
 
-暖色调主题资产库，覆盖 Codex、Cursor / VS Code、Zed、Typora、Obsidian、Ghostty、Website 与可复用图像生成规范。
+只需安装自己要用的那一项。下面六类工具主题共享 [设计 Token](tokens/tokens.json)。如果想先看文字、表格和代码的效果，可以打开[示例文档](markdown-showcase.md)，对照[明暗主题截图](#界面预览)。
 
-设计灵感来自 [Claude.com](https://claude.com) 的视觉语言：有层次的暖色表面、克制的琥珀金，以及让代码看起来像印刷物而非工业面板的排版质感。
+| 使用场景 | 主题与安装说明 | 需要的文件 |
+| --- | --- | --- |
+| 编程助手 | [Codex](themes/codex/README.md) | 分别导入浅色与深色的 `.theme` 内容 |
+| 代码编辑 | [Cursor / VS Code](themes/vscode/README.md) · [Zed](themes/zed/README.md) | 前者共用五种模式的扩展，后者使用一个主题族 JSON |
+| 写作与笔记 | [Typora](themes/typora/README.md) · [Obsidian](themes/obsidian/README.md) | Typora 需要两份 CSS 和隐藏的基础样式，Obsidian 使用完整主题目录 |
+| 终端 | [Ghostty](themes/ghostty/README.md) | 复制两份主题文件，在现有配置中指定主题 |
 
----
-
-## 特点
-
-- **暖象牙画布** `#f5f3e9` &mdash; 避免冷白，并通过表面层次保持温润
-- **琥珀金强调** `#b7791f` &mdash; 克制、温暖，同时清晰表达交互状态
-- **暖炭灰深色画布** `#2d2e2d` &mdash; 保持深度而不使用生硬纯黑
-- **中文优先排版** &mdash; 正文用 PingFang SC 系统字体，代码用 JetBrains Mono
-- **一套视觉语言，八类主题资产** &mdash; Codex、Cursor / VS Code、Zed、Typora、Obsidian、Ghostty、Website 与 Image Generation
+另有两类可独立使用的资料。[Website](themes/website/README.md) 保存博客早期的配色快照。[Image Generation](themes/image-generation/README.md) 收录插画、头像、壁纸和小红书封面规范。
 
 ## 界面预览
 
@@ -88,7 +92,7 @@ claude-cream/
 
 ### 设计 Token
 
-`tokens/tokens.json` 是 Codex、Cursor / VS Code、Zed、Typora、Obsidian 与 Ghostty 主题的唯一真源。
+浅色画布用 `#f5f3e9`，按钮和焦点环用琥珀金 `#b7791f`，小字号链接用更深的 `#8a5a12`。深色画布用 `#2d2e2d`，强调色提亮到 `#e6bf7a`。详见 [Token 分组与映射](tokens/README.md)。
 
 | 分组 | 说明 |
 |---|---|
@@ -102,16 +106,20 @@ claude-cream/
 
 ## 安装
 
+在仓库根目录执行对应平台的命令。首次安装后，切换明暗外观，检查正文链接、选区与代码高亮。
+
 ### Codex
 
 进入 Codex → 设置 → 外观，将 [`themes/codex/claude-cream-light.theme`](themes/codex/claude-cream-light.theme) 与 [`themes/codex/claude-cream-dark.theme`](themes/codex/claude-cream-dark.theme) 的完整内容分别导入浅色和深色主题。详细说明见 [`themes/codex/README.md`](themes/codex/README.md)。
 
 ### Cursor / VS Code
 
+下面以 macOS 和 Linux 上的 Cursor 为例。使用 VS Code 时把路径中的 `.cursor` 换成 `.vscode`。
+
 ```bash
-mkdir -p "$HOME/.cursor/extensions"
-rm -rf "$HOME/.cursor/extensions/kakarrot.claude-cream-1.0.0"
-cp -R themes/vscode "$HOME/.cursor/extensions/kakarrot.claude-cream-1.0.0"
+THEME="$HOME/.cursor/extensions/kakarrot.claude-cream-1.0.0"
+mkdir -p "$THEME"
+cp -R themes/vscode/. "$THEME/"
 ```
 
 执行 `Developer: Reload Window`，然后在 `Preferences: Color Theme` 中选择五种 Claude Cream 主题之一。GitHub 下载、VS Code、Windows、更新和验证说明见 [`themes/vscode/README.md`](themes/vscode/README.md)。无需 npm、`.vsix` 或扩展市场。
@@ -143,8 +151,8 @@ Windows：`%APPDATA%\Typora\themes\` &middot; Linux：`~/.config/Typora/themes/`
 
 ```bash
 VAULT="/path/to/your/vault"
-mkdir -p "$VAULT/.obsidian/themes"
-cp -R themes/obsidian "$VAULT/.obsidian/themes/Claude Cream"
+mkdir -p "$VAULT/.obsidian/themes/Claude Cream"
+cp -R themes/obsidian/. "$VAULT/.obsidian/themes/Claude Cream/"
 ```
 
 进入 Obsidian &rarr; 设置 &rarr; 外观 &rarr; 主题 &rarr; 选择 Claude Cream。深色模式跟随 Obsidian 原生切换联动。
@@ -234,7 +242,7 @@ MIT &mdash; 详见 [LICENSE](./LICENSE)。
 - 视觉系统灵感来自 [Anthropic Claude](https://claude.com)
 - 参考主题：[amm10090/claude-warm-obsidian-theme](https://github.com/amm10090/claude-warm-obsidian-theme) &middot; [YiNNx/typora-theme-lapis](https://github.com/YiNNx/typora-theme-lapis) &middot; [kepano/obsidian-minimal](https://github.com/kepano/obsidian-minimal) &middot; [primer/github-vscode-theme](https://github.com/primer/github-vscode-theme)
 - 字体：[JetBrains Mono](https://www.jetbrains.com/mono/)（OFL 1.1）
-- 品牌视觉：依据本仓 Claude Cream 色板与插画规范生成
+- README 标识和明暗流程图沿用 [Claude Cream 色板](tokens/tokens.json)
 
 ---
 

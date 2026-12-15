@@ -1,37 +1,37 @@
-<p align="center">
-  <img src="img/brand/logo.png" width="112" alt="Claude Cream logo">
-</p>
+<div align="center">
+  <img src="img/brand/logo.svg" width="88" height="88" alt="Claude Cream Logo" />
+  <h1>Claude Cream</h1>
+  <p><b>Warm ivory and charcoal themes for coding, writing, and the terminal.</b></p>
+  <p>
+    <a href="tokens/tokens.json"><img src="https://img.shields.io/badge/Palette-Ivory%20%2B%20Amber-b7791f?style=flat-square&amp;labelColor=403d36" alt="Ivory and amber palette" /></a>
+    <img src="https://img.shields.io/badge/Mode-Light%20%2B%20Dark-2c6f75?style=flat-square&amp;labelColor=403d36" alt="Light and dark modes" />
+    <img src="https://img.shields.io/badge/Assets-8%20families-29271d?style=flat-square&amp;labelColor=403d36" alt="8 asset families" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4b6f3d?style=flat-square&amp;labelColor=403d36" alt="MIT License" /></a>
+  </p>
+  <p><a href="README.zh-CN.md">中文版</a> · <a href="#install">Install</a> · <a href="#interface-preview">Screenshots</a> · <a href="#design-tokens">Design tokens</a></p>
+</div>
 
-<h1 align="center">Claude Cream</h1>
+<br/>
 
-<p align="center">
-  <img src="img/brand/banner.png" width="100%" alt="Claude Cream banner">
-</p>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/brand/banner-en-dark.svg" />
+    <img src="img/brand/banner-en-light.svg" width="1000" alt="Choose a Claude Cream theme, install it locally and compare text and code in both modes" />
+  </picture>
+</div>
 
-> Palette: warm ivory + amber · Mode: light + dark · Font: PingFang SC + JetBrainsMono Nerd Font Mono · License: [MIT](./LICENSE)
+## Pick a tool
 
-[![Palette](https://img.shields.io/badge/palette-warm_ivory_+_amber-b7791f)](https://github.com/kakarrot-dev/claude-cream)
-[![Mode](https://img.shields.io/badge/mode-light_+_dark-2d2e2d)](https://github.com/kakarrot-dev/claude-cream)
-[![Font](https://img.shields.io/badge/font-PingFang_SC_+_JetBrains_Mono-3d3d3a)](https://github.com/kakarrot-dev/claude-cream)
-[![Themes](https://img.shields.io/badge/themes-8_families-dccebf)](#whats-inside)
-[![Codex](https://img.shields.io/badge/Codex-light_+_dark-e6bf7a)](themes/codex/README.md)
-[![License](https://img.shields.io/badge/license-MIT-b7791f)](./LICENSE)
+Install just the theme you need. Six tool families share the same [design tokens](tokens/tokens.json). To compare prose, tables, and code in both modes, open the [Markdown sample](markdown-showcase.md) and check the [screenshots](#interface-preview).
 
-[中文版](README.zh-CN.md)
+| Use | Themes and setup | Files to use |
+| --- | --- | --- |
+| Coding assistant | [Codex](themes/codex/README.md) | Import the contents of the Light and Dark `.theme` files separately |
+| Code editors | [Cursor / VS Code](themes/vscode/README.md) · [Zed](themes/zed/README.md) | One five-mode extension for Cursor and VS Code, one theme family JSON file for Zed |
+| Writing and notes | [Typora](themes/typora/README.md) · [Obsidian](themes/obsidian/README.md) | Two stylesheets and a hidden base stylesheet for Typora, the full theme directory for Obsidian |
+| Terminal | [Ghostty](themes/ghostty/README.md) | Copy both theme files and select them in your existing config |
 
-A warm editorial theme library for Codex, Cursor / VS Code, Zed, Typora, Obsidian, Ghostty, websites, and reusable illustration generation.
-
-Inspired by the [Claude.com](https://claude.com) visual language: layered warm surfaces, restrained amber accents, and a typographic sensibility that makes code feel editorial rather than industrial.
-
----
-
-## Highlights
-
-- **Warm ivory canvas** `#f5f3e9` — softly layered instead of cold white
-- **Amber accent** `#b7791f` — restrained, warm, and clear in interactive states
-- **Warm charcoal dark canvas** `#2d2e2d` — depth without a hard black backdrop
-- **Chinese-first typography** — PingFang SC system font for prose, JetBrains Mono for code
-- **One visual language, eight theme assets** — Codex, Cursor / VS Code, Zed, Typora, Obsidian, Ghostty, Website, and Image Generation
+Two other collections stand on their own. [Website](themes/website/README.md) preserves an earlier blog palette. [Image Generation](themes/image-generation/README.md) covers illustrations, avatars, wallpapers, and Xiaohongshu covers.
 
 ## Interface Preview
 
@@ -92,7 +92,7 @@ claude-cream/
 
 ### Design Tokens
 
-`tokens/tokens.json` is the single source of truth for Codex, Cursor / VS Code, Zed, Typora, Obsidian, and Ghostty themes.
+On warm ivory (`#f5f3e9`), controls use amber (`#b7791f`) and inline links use a deeper shade (`#8a5a12`). In dark mode, the canvas switches to charcoal (`#2d2e2d`) and accents brighten to `#e6bf7a`. See the [token mapping guide](tokens/README.md).
 
 | Group | Description |
 |---|---|
@@ -106,16 +106,20 @@ claude-cream/
 
 ## Install
 
+Run the commands for your tool from the repository root. Switch between light and dark modes to check links, selections, and syntax highlighting.
+
 ### Codex
 
 Import the complete contents of [`themes/codex/claude-cream-light.theme`](themes/codex/claude-cream-light.theme) and [`themes/codex/claude-cream-dark.theme`](themes/codex/claude-cream-dark.theme) into their matching sections under Codex → Settings → Appearance. See [`themes/codex/README.md`](themes/codex/README.md) for details.
 
 ### Cursor / VS Code
 
+For Cursor on macOS or Linux, use the path below. For VS Code, replace `.cursor` with `.vscode`.
+
 ```bash
-mkdir -p "$HOME/.cursor/extensions"
-rm -rf "$HOME/.cursor/extensions/kakarrot.claude-cream-1.0.0"
-cp -R themes/vscode "$HOME/.cursor/extensions/kakarrot.claude-cream-1.0.0"
+THEME="$HOME/.cursor/extensions/kakarrot.claude-cream-1.0.0"
+mkdir -p "$THEME"
+cp -R themes/vscode/. "$THEME/"
 ```
 
 Run `Developer: Reload Window`, then select one of the five Claude Cream themes from `Preferences: Color Theme`. The GitHub download, VS Code, Windows, update, and validation instructions are in [`themes/vscode/README.md`](themes/vscode/README.md). No npm, `.vsix`, or marketplace installation is required.
@@ -147,8 +151,8 @@ Windows: `%APPDATA%\Typora\themes\` &middot; Linux: `~/.config/Typora/themes/`
 
 ```bash
 VAULT="/path/to/your/vault"
-mkdir -p "$VAULT/.obsidian/themes"
-cp -R themes/obsidian "$VAULT/.obsidian/themes/Claude Cream"
+mkdir -p "$VAULT/.obsidian/themes/Claude Cream"
+cp -R themes/obsidian/. "$VAULT/.obsidian/themes/Claude Cream/"
 ```
 
 Then: Settings &rarr; Appearance &rarr; Themes &rarr; Claude Cream. Dark mode follows Obsidian's native toggle.
@@ -238,7 +242,7 @@ MIT &mdash; see [LICENSE](./LICENSE).
 - Visual system inspired by [Anthropic Claude](https://claude.com)
 - Reference themes: [amm10090/claude-warm-obsidian-theme](https://github.com/amm10090/claude-warm-obsidian-theme) &middot; [YiNNx/typora-theme-lapis](https://github.com/YiNNx/typora-theme-lapis) &middot; [kepano/obsidian-minimal](https://github.com/kepano/obsidian-minimal) &middot; [primer/github-vscode-theme](https://github.com/primer/github-vscode-theme)
 - Font: [JetBrains Mono](https://www.jetbrains.com/mono/) (OFL 1.1)
-- Brand imagery: generated from the Claude Cream palette and illustration specification in this repository
+- The README logo and diagrams use the [Claude Cream palette](tokens/tokens.json).
 
 ---
 
