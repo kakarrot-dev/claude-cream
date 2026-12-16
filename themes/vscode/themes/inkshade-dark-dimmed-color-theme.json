@@ -1,8 +1,8 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Claude Cream Dark Dimmed",
+  "name": "Inkshade Dark Dimmed",
   "type": "dark",
-  "include": "./claude-cream-dark-color-theme.json",
+  "include": "./inkshade-dark-color-theme.json",
   "colors": {
     "focusBorder": "#d6b26f",
     "foreground": "#d2cec3",

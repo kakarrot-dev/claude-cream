@@ -1,4 +1,4 @@
-# Claude Cream 主题展示
+# Inkshade 主题展示
 
 一份覆盖常用 Markdown 元素的视觉 Fixture，用于 Typora、Obsidian、Cursor / VS Code 和 Zed 的主题截图与回归检查。
 
@@ -22,7 +22,7 @@
 
 ## 正文与强调
 
-这是一段普通的正文文字。Claude Cream 使用暖象牙画布、琥珀金强调色和暖炭灰深色背景，在编辑器、Markdown 阅读器和终端之间保持一致的视觉语言。正文建议行高为 1.65，字号为 16px。
+这是一段普通的正文文字。Inkshade 使用暖象牙画布、琥珀金强调色和暖炭灰深色背景，在编辑器、Markdown 阅读器和终端之间保持一致的视觉语言。正文建议行高为 1.65，字号为 16px。
 
 这是**加粗文字**，这是*斜体文字*，这是***加粗斜体***，这是~~删除线文字~~，这是 `行内代码`，这是[超链接文字](https://claude.ai)。
 
@@ -61,7 +61,7 @@
 ### 有序列表
 
 1. 下载主题包到 Typora / Obsidian 主题目录
-2. 在偏好设置中启用 Claude Cream 主题
+2. 在偏好设置中启用 Inkshade 主题
 3. 开始享受温暖的编辑体验
    1. 支持代码高亮
    2. 支持数学公式
@@ -107,12 +107,12 @@ print(result)  # [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
 | 平台 | 文件名 | 模式 | 状态 |
 |------|--------|------|------|
 | Obsidian | `theme.css` | Light / Dark | 已完成 |
-| Typora | `claude-theme.css` | Light | 已完成 |
-| Typora | `claude-theme-dark.css` | Dark | 已完成 |
-| Ghostty | `claude-cream-light` / `claude-cream-dark` | Light / Dark | 已完成 |
-| Codex | `claude-cream-light.theme` / `claude-cream-dark.theme` | Light / Dark | 已完成 |
+| Typora | `inkshade-light.css` | Light | 已完成 |
+| Typora | `inkshade-dark.css` | Dark | 已完成 |
+| Ghostty | `inkshade-light` / `inkshade-dark` | Light / Dark | 已完成 |
+| Codex | `inkshade-light.theme` / `inkshade-dark.theme` | Light / Dark | 已完成 |
 | Cursor / VS Code | `themes/*.json` | 五种模式 | 已完成 |
-| Zed | `claude-cream.json` | Light / Dark | 已完成 |
+| Zed | `inkshade.json` | Light / Dark | 已完成 |
 | Image Generation | `*-prompt-template.md` | 插画 / 头像 / 壁纸 | 已完成 |
 
 ---

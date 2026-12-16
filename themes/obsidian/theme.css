@@ -1,5 +1,5 @@
 /*
- * Claude Cream — Obsidian Theme
+ * Inkshade — Obsidian Theme
  * Inspired by Claude.com warm-canvas editorial design
  * Author: KAKARROT
  * License: MIT
@@ -12,36 +12,36 @@
    ============================================================ */
 
 body {
-    /* Claude Cream Palette — Light */
-    --claude-primary: #b7791f;
-    --claude-primary-active: #9f6819;
-    --claude-text-accent: #8a5a12;
-    --claude-text-accent-hover: #70470e;
-    --claude-ink: #29271d;
-    --claude-body: #403d36;
-    --claude-body-strong: #302e28;
-    --claude-muted: #6d675b;
-    --claude-muted-soft: #8d8575;
-    --claude-hairline: #d8d2c3;
-    --claude-hairline-soft: #e5e0d4;
-    --claude-canvas: #f5f3e9;
-    --claude-surface-soft: #f8f7f2;
-    --claude-surface-card: #ffffff;
-    --claude-surface-cream-strong: #f0eee6;
-    --claude-surface-dark: #2a2b2a;
-    --claude-accent-teal: #2c6f75;
-    --claude-accent-amber: #b7791f;
-    --claude-success: #4b6f3d;
-    --claude-warning: #8a5e16;
-    --claude-error: #7c1b13;
-    --claude-on-primary: #fff8f3;
-    --claude-shadow-soft: 0 10px 34px -24px rgba(0, 0, 0, 0.38);
-    --claude-shadow-floating: 0 18px 60px -30px rgba(68, 57, 32, 0.22);
+    /* Inkshade Palette — Light */
+    --inkshade-primary: #b7791f;
+    --inkshade-primary-active: #9f6819;
+    --inkshade-text-accent: #8a5a12;
+    --inkshade-text-accent-hover: #70470e;
+    --inkshade-ink: #29271d;
+    --inkshade-body: #403d36;
+    --inkshade-body-strong: #302e28;
+    --inkshade-muted: #6d675b;
+    --inkshade-muted-soft: #8d8575;
+    --inkshade-hairline: #d8d2c3;
+    --inkshade-hairline-soft: #e5e0d4;
+    --inkshade-canvas: #f5f3e9;
+    --inkshade-surface-soft: #f8f7f2;
+    --inkshade-surface-card: #ffffff;
+    --inkshade-surface-cream-strong: #f0eee6;
+    --inkshade-surface-dark: #2a2b2a;
+    --inkshade-accent-teal: #2c6f75;
+    --inkshade-accent-amber: #b7791f;
+    --inkshade-success: #4b6f3d;
+    --inkshade-warning: #8a5e16;
+    --inkshade-error: #7c1b13;
+    --inkshade-on-primary: #fff8f3;
+    --inkshade-shadow-soft: 0 10px 34px -24px rgba(0, 0, 0, 0.38);
+    --inkshade-shadow-floating: 0 18px 60px -30px rgba(68, 57, 32, 0.22);
     --input-focus-ring-color: rgba(183, 121, 31, 0.14);
 
     /* Fonts */
-    --claude-font-body: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
-    --claude-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --inkshade-font-body: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    --inkshade-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
     /* Obsidian Native Variable Overrides — Light */
     --background-primary: #f5f3e9;
@@ -93,10 +93,10 @@ body {
     --code-punctuation: #5b554b;
     --code-tag: #8a5a12;
     --code-important: #8a5a12;
-    --claude-code-bracket-bg: #e4bd72;
-    --claude-code-bracket-color: #29271d;
-    --claude-code-inline-bg: rgba(61, 57, 41, 0.06);
-    --claude-code-border: #d8d2c3;
+    --inkshade-code-bracket-bg: #e4bd72;
+    --inkshade-code-bracket-color: #29271d;
+    --inkshade-code-inline-bg: rgba(61, 57, 41, 0.06);
+    --inkshade-code-border: #d8d2c3;
 
     --link-color: #8a5a12;
     --link-color-hover: #70470e;
@@ -172,15 +172,15 @@ body {
     --graph-node-tag: #2c6f75;
     --graph-node-attachment: #4b6f3d;
 
-    --font-text: var(--claude-font-body);
-    --font-monospace: var(--claude-font-mono);
-    --font-interface: var(--claude-font-body);
+    --font-text: var(--inkshade-font-body);
+    --font-monospace: var(--inkshade-font-mono);
+    --font-interface: var(--inkshade-font-body);
     --font-text-size: 16px;
     --font-monospace-size: 14px;
 
-    --h1-font: var(--claude-font-body);
-    --h2-font: var(--claude-font-body);
-    --h3-font: var(--claude-font-body);
+    --h1-font: var(--inkshade-font-body);
+    --h2-font: var(--inkshade-font-body);
+    --h3-font: var(--inkshade-font-body);
     --h1-weight: 600;
     --h2-weight: 600;
     --h3-weight: 600;
@@ -212,29 +212,29 @@ body {
    ============================================================ */
 
 body.theme-dark {
-    --claude-primary: #e6bf7a;
-    --claude-primary-active: #f0cf92;
-    --claude-text-accent: #e6bf7a;
-    --claude-text-accent-hover: #f0cf92;
-    --claude-ink: #e9e6dc;
-    --claude-body: #ddd9cd;
-    --claude-body-strong: #eeeae0;
-    --claude-muted: #bbb6a8;
-    --claude-muted-soft: #8c887e;
-    --claude-hairline: #3d3d3a;
-    --claude-hairline-soft: #343533;
-    --claude-canvas: #2d2e2d;
-    --claude-surface-soft: #2a2b2a;
-    --claude-surface-card: #303030;
-    --claude-surface-cream-strong: #343533;
-    --claude-surface-dark: #1f201f;
-    --claude-accent-teal: #75b5bc;
-    --claude-accent-amber: #e6bf7a;
-    --claude-success: #9ab889;
-    --claude-warning: #e6bf7a;
-    --claude-error: #ea928a;
-    --claude-on-primary: #2a1e1b;
-    --claude-shadow-floating: 0 18px 60px -30px rgba(0, 0, 0, 0.42);
+    --inkshade-primary: #e6bf7a;
+    --inkshade-primary-active: #f0cf92;
+    --inkshade-text-accent: #e6bf7a;
+    --inkshade-text-accent-hover: #f0cf92;
+    --inkshade-ink: #e9e6dc;
+    --inkshade-body: #ddd9cd;
+    --inkshade-body-strong: #eeeae0;
+    --inkshade-muted: #bbb6a8;
+    --inkshade-muted-soft: #8c887e;
+    --inkshade-hairline: #3d3d3a;
+    --inkshade-hairline-soft: #343533;
+    --inkshade-canvas: #2d2e2d;
+    --inkshade-surface-soft: #2a2b2a;
+    --inkshade-surface-card: #303030;
+    --inkshade-surface-cream-strong: #343533;
+    --inkshade-surface-dark: #1f201f;
+    --inkshade-accent-teal: #75b5bc;
+    --inkshade-accent-amber: #e6bf7a;
+    --inkshade-success: #9ab889;
+    --inkshade-warning: #e6bf7a;
+    --inkshade-error: #ea928a;
+    --inkshade-on-primary: #2a1e1b;
+    --inkshade-shadow-floating: 0 18px 60px -30px rgba(0, 0, 0, 0.42);
     --input-focus-ring-color: rgba(230, 191, 122, 0.18);
 
     --background-primary: #2d2e2d;
@@ -285,10 +285,10 @@ body.theme-dark {
     --code-punctuation: #b8b2a8;
     --code-tag: #e6bf7a;
     --code-important: #e6bf7a;
-    --claude-code-bracket-bg: #8a6b35;
-    --claude-code-bracket-color: #f8f7f2;
-    --claude-code-inline-bg: rgba(229, 229, 226, 0.06);
-    --claude-code-border: rgba(203, 199, 187, 0.14);
+    --inkshade-code-bracket-bg: #8a6b35;
+    --inkshade-code-bracket-color: #f8f7f2;
+    --inkshade-code-inline-bg: rgba(229, 229, 226, 0.06);
+    --inkshade-code-border: rgba(203, 199, 187, 0.14);
 
     --link-color: #e6bf7a;
     --link-color-hover: #f0cf92;
@@ -474,7 +474,7 @@ body.theme-dark {
     font-family: var(--font-monospace);
     font-size: 0.85em;
     color: var(--code-normal);
-    background-color: var(--claude-code-inline-bg);
+    background-color: var(--inkshade-code-inline-bg);
     padding: 2px 8px;
     border-radius: 4px;
 }
@@ -482,9 +482,9 @@ body.theme-dark {
 .markdown-rendered pre {
     background-color: var(--code-background);
     color: var(--code-normal);
-    border: 1px solid var(--claude-code-border);
+    border: 1px solid var(--inkshade-code-border);
     border-radius: var(--radius-l);
-    box-shadow: var(--claude-shadow-soft);
+    box-shadow: var(--inkshade-shadow-soft);
     padding: 20px;
     font-size: 15px;
     line-height: 1.7;
@@ -498,8 +498,8 @@ body.theme-dark {
     justify-content: center;
     opacity: 1;
     color: var(--text-muted);
-    background-color: var(--claude-code-inline-bg);
-    border: 0.5px solid var(--claude-code-border);
+    background-color: var(--inkshade-code-inline-bg);
+    border: 0.5px solid var(--inkshade-code-border);
     border-radius: 4px;
     padding: 4px 6px;
 }
@@ -523,7 +523,7 @@ body.theme-dark {
 }
 
 .markdown-rendered pre:has(> code[class*="language-"])::before {
-    content: var(--claude-code-language, "CODE");
+    content: var(--inkshade-code-language, "CODE");
     position: absolute;
     top: 12px;
     left: 20px;
@@ -535,23 +535,23 @@ body.theme-dark {
     text-transform: uppercase;
 }
 
-.markdown-rendered pre:has(> code.language-sql) { --claude-code-language: "SQL"; }
+.markdown-rendered pre:has(> code.language-sql) { --inkshade-code-language: "SQL"; }
 .markdown-rendered pre:has(> code.language-yaml),
-.markdown-rendered pre:has(> code.language-yml) { --claude-code-language: "YAML"; }
-.markdown-rendered pre:has(> code.language-json) { --claude-code-language: "JSON"; }
+.markdown-rendered pre:has(> code.language-yml) { --inkshade-code-language: "YAML"; }
+.markdown-rendered pre:has(> code.language-json) { --inkshade-code-language: "JSON"; }
 .markdown-rendered pre:has(> code.language-javascript),
-.markdown-rendered pre:has(> code.language-js) { --claude-code-language: "JAVASCRIPT"; }
+.markdown-rendered pre:has(> code.language-js) { --inkshade-code-language: "JAVASCRIPT"; }
 .markdown-rendered pre:has(> code.language-typescript),
-.markdown-rendered pre:has(> code.language-ts) { --claude-code-language: "TYPESCRIPT"; }
+.markdown-rendered pre:has(> code.language-ts) { --inkshade-code-language: "TYPESCRIPT"; }
 .markdown-rendered pre:has(> code.language-python),
-.markdown-rendered pre:has(> code.language-py) { --claude-code-language: "PYTHON"; }
+.markdown-rendered pre:has(> code.language-py) { --inkshade-code-language: "PYTHON"; }
 .markdown-rendered pre:has(> code.language-bash),
 .markdown-rendered pre:has(> code.language-sh),
-.markdown-rendered pre:has(> code.language-shell) { --claude-code-language: "SHELL"; }
-.markdown-rendered pre:has(> code.language-html) { --claude-code-language: "HTML"; }
-.markdown-rendered pre:has(> code.language-css) { --claude-code-language: "CSS"; }
+.markdown-rendered pre:has(> code.language-shell) { --inkshade-code-language: "SHELL"; }
+.markdown-rendered pre:has(> code.language-html) { --inkshade-code-language: "HTML"; }
+.markdown-rendered pre:has(> code.language-css) { --inkshade-code-language: "CSS"; }
 .markdown-rendered pre:has(> code.language-markdown),
-.markdown-rendered pre:has(> code.language-md) { --claude-code-language: "MARKDOWN"; }
+.markdown-rendered pre:has(> code.language-md) { --inkshade-code-language: "MARKDOWN"; }
 
 /* ============================================================
    Syntax Highlighting — .cm-s-obsidian
@@ -734,8 +734,8 @@ body.theme-dark .cm-quote {
 .cm-s-obsidian .HyperMD-codeblock .CodeMirror-matchingbracket,
 .cm-s-obsidian .HyperMD-codeblock .cm-matchingBracket,
 .cm-s-obsidian .HyperMD-codeblock .cm-matchingBracket .punctuation {
-    color: var(--claude-code-bracket-color) !important;
-    background-color: var(--claude-code-bracket-bg);
+    color: var(--inkshade-code-bracket-color) !important;
+    background-color: var(--inkshade-code-bracket-bg);
     border-radius: 2px;
 }
 
@@ -864,7 +864,7 @@ body.theme-dark .cm-quote {
     border: 1px solid color-mix(in srgb, var(--interactive-accent) 22%, transparent);
     border-radius: var(--radius-xl);
     background-color: color-mix(in srgb, var(--interactive-accent) 8%, transparent);
-    box-shadow: var(--claude-shadow-soft);
+    box-shadow: var(--inkshade-shadow-soft);
     margin: 1em 0;
 }
 
@@ -884,39 +884,39 @@ body.theme-dark .cm-quote {
 }
 
 .callout[data-callout="info"] {
-    border-color: color-mix(in srgb, var(--claude-accent-teal) 22%, transparent);
-    background-color: color-mix(in srgb, var(--claude-accent-teal) 8%, transparent);
+    border-color: color-mix(in srgb, var(--inkshade-accent-teal) 22%, transparent);
+    background-color: color-mix(in srgb, var(--inkshade-accent-teal) 8%, transparent);
 }
 
 .callout[data-callout="info"] .callout-title {
-    color: var(--claude-accent-teal);
+    color: var(--inkshade-accent-teal);
 }
 
 .callout[data-callout="tip"] {
-    border-color: color-mix(in srgb, var(--claude-success) 22%, transparent);
-    background-color: color-mix(in srgb, var(--claude-success) 8%, transparent);
+    border-color: color-mix(in srgb, var(--inkshade-success) 22%, transparent);
+    background-color: color-mix(in srgb, var(--inkshade-success) 8%, transparent);
 }
 
 .callout[data-callout="tip"] .callout-title {
-    color: var(--claude-success);
+    color: var(--inkshade-success);
 }
 
 .callout[data-callout="warning"] {
-    border-color: color-mix(in srgb, var(--claude-warning) 22%, transparent);
-    background-color: color-mix(in srgb, var(--claude-warning) 8%, transparent);
+    border-color: color-mix(in srgb, var(--inkshade-warning) 22%, transparent);
+    background-color: color-mix(in srgb, var(--inkshade-warning) 8%, transparent);
 }
 
 .callout[data-callout="warning"] .callout-title {
-    color: var(--claude-warning);
+    color: var(--inkshade-warning);
 }
 
 .callout[data-callout="danger"] {
-    border-color: color-mix(in srgb, var(--claude-error) 22%, transparent);
-    background-color: color-mix(in srgb, var(--claude-error) 8%, transparent);
+    border-color: color-mix(in srgb, var(--inkshade-error) 22%, transparent);
+    background-color: color-mix(in srgb, var(--inkshade-error) 8%, transparent);
 }
 
 .callout[data-callout="danger"] .callout-title {
-    color: var(--claude-error);
+    color: var(--inkshade-error);
 }
 
 /* Markdown extensions */
@@ -1026,15 +1026,15 @@ body.theme-dark .cm-quote {
 .callout[data-callout="question"],
 .callout[data-callout="help"],
 .callout[data-callout="faq"] {
-    border-left-color: var(--claude-accent-teal);
-    background-color: color-mix(in srgb, var(--claude-accent-teal) 6%, var(--background-primary));
+    border-left-color: var(--inkshade-accent-teal);
+    background-color: color-mix(in srgb, var(--inkshade-accent-teal) 6%, var(--background-primary));
 }
 
 .callout[data-callout="todo"] .callout-title,
 .callout[data-callout="question"] .callout-title,
 .callout[data-callout="help"] .callout-title,
 .callout[data-callout="faq"] .callout-title {
-    color: var(--claude-accent-teal);
+    color: var(--inkshade-accent-teal);
 }
 
 .callout[data-callout="success"],
@@ -1067,8 +1067,8 @@ body.theme-dark .cm-quote {
 
 .callout[data-callout="important"],
 .callout[data-callout="caution"] {
-    border-left-color: var(--claude-accent-amber);
-    background-color: color-mix(in srgb, var(--claude-accent-amber) 6%, var(--background-primary));
+    border-left-color: var(--inkshade-accent-amber);
+    background-color: color-mix(in srgb, var(--inkshade-accent-amber) 6%, var(--background-primary));
 }
 
 .callout[data-callout="important"] .callout-title,
@@ -1148,7 +1148,7 @@ body.theme-dark .cm-quote {
     background-color: var(--prompt-background);
     border: 1px solid var(--prompt-border-color);
     border-radius: var(--radius-l);
-    box-shadow: var(--claude-shadow-floating);
+    box-shadow: var(--inkshade-shadow-floating);
 }
 
 .prompt .suggestion-item {
@@ -1189,14 +1189,14 @@ body.theme-dark .cm-quote {
     background-color: var(--background-primary-alt);
     border: 1px solid var(--background-modifier-border);
     border-radius: var(--radius-xl);
-    box-shadow: var(--claude-shadow-floating);
+    box-shadow: var(--inkshade-shadow-floating);
 }
 
 .menu {
     background-color: var(--background-primary-alt);
     border: 1px solid var(--background-modifier-border);
     border-radius: var(--radius-xl);
-    box-shadow: var(--claude-shadow-floating);
+    box-shadow: var(--inkshade-shadow-floating);
 }
 
 .suggestion-item,

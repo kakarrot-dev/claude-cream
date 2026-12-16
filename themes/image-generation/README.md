@@ -1,6 +1,6 @@
-# Claude Cream Image Generation
+# Inkshade Image Generation
 
-Claude Cream 的图像生成规范，覆盖网站插画、个人社交头像、桌面或移动端壁纸和小红书（XHS）封面。四类资产共享同一套暖象牙、深炭黑和琥珀金视觉语言，但各自使用独立的构图与验收规则。
+Inkshade 的图像生成规范，覆盖网站插画、个人社交头像、桌面或移动端壁纸和小红书（XHS）封面。四类资产共享同一套暖象牙、深炭黑和琥珀金视觉语言，但各自使用独立的构图与验收规则。
 
 ## 统一视觉基线
 
@@ -35,13 +35,7 @@ XHS 封面从专属规范中的输入开始，选用整体生成或可控合成�
 
 ### 参考资产
 
-以下封面来自 KAKARROT Website 项目，用于校准网站插画风格，不随本仓分发：
-
-```text
-kakarrot-website / cover.webp
-wukong / cover.webp
-claude-cream / cover.webp
-```
+使用 KAKARROT Website 中个人网站、Wukong 和 Inkshade 的项目封面校准插画风格。这些参考图不随本仓分发。
 
 ### 推荐规格
 
@@ -62,7 +56,7 @@ claude-cream / cover.webp
 
 ### 风格
 
-自然、克制的编辑肖像。人物身份特征优先于风格化处理，背景保持简单，光线柔和，服装和细节使用 Claude Cream 色板。
+自然、克制的编辑肖像。人物身份特征优先于风格化处理，背景保持简单，光线柔和，服装和细节使用 Inkshade 色板。
 
 ### 推荐规格
 
@@ -103,7 +97,7 @@ claude-cream / cover.webp
 ## 验证
 
 - `style.json` 必须能被标准 JSON 解析器读取。
-- 四类资产都要保持 Claude Cream 色板，并按各自文字与构图规则验收。
+- 四类资产都要保持 Inkshade 色板，并按各自文字与构图规则验收。
 - 网站插画检查单一隐喻、留白和文字安全区。
 - 头像检查身份特征、方形原图和圆形缩略图。
 - 壁纸检查原生比例、系统组件安全区和实际设备显示效果。

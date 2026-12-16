@@ -1,10 +1,10 @@
-# Claude Cream XHS 封面制作约束
+# Inkshade XHS 封面制作约束
 
 用于小红书（XHS）新封面、封面改字与构图调整。默认交付包含准确文案与图像的实际封面；用户指定仅文案、无字底图、局部修改或原样复用时，按指定范围执行。
 
 ## 来源与适用边界
 
-依据 XHS Studio 的 `skills/xiaohongshu-visuals/references/cover-design.md`、`brand/claude-cream-cover.json`（试排基线 `0.1.1`）及 2026-11-04 用户认可的两张概念封面整理：
+依据 XHS Studio 的 `skills/xiaohongshu-visuals/references/cover-design.md`、封面试排基线 `0.1.1`及 2026-11-04 用户认可的两张概念封面整理：
 
 | 本仓样例 | 可借鉴的效果 |
 | --- | --- |

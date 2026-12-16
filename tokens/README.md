@@ -1,4 +1,4 @@
-# Claude Cream — Token 系统说明
+# Inkshade — Token 系统说明
 
 ## 概述
 
@@ -33,23 +33,23 @@ Typora 和 Obsidian 的正文页宽取自 `page.width`（760px），窄窗口保
 
 ```
 # Typora —— 将 tokens.json 的值写入 CSS `:root` 变量块
-tokens.json → claude-theme.css（Light）
-tokens.json → claude-theme-dark.css（Dark）
+tokens.json → inkshade-light.css（Light）
+tokens.json → inkshade-dark.css（Dark）
 
 # Obsidian —— tokens.json 的值写入 CSS `:root` / `.theme-dark` 变量块
 tokens.json → theme.css（Light + Dark 二合一）
 
 # Ghostty —— 将颜色与语法语义映射到背景、前景、光标、选区和 ANSI 16 色
-tokens.json → claude-cream-light / claude-cream-dark
+tokens.json → inkshade-light / inkshade-dark
 
 # Cursor / VS Code —— 映射到工作台、TextMate scope 与 Semantic Highlighting
 tokens.json → 默认 Light/Dark + Dark Dimmed + Light/Dark High Contrast
 
 # Codex：映射到可导入的 Light / Dark 主题分享字符串
-tokens.json → claude-cream-light.theme / claude-cream-dark.theme
+tokens.json → inkshade-light.theme / inkshade-dark.theme
 
 # Zed：映射到单个本地主题族中的 Light / Dark 变体
-tokens.json → themes/zed/claude-cream.json
+tokens.json → themes/zed/inkshade.json
 ```
 
 ## 设计决策

@@ -8,8 +8,8 @@ extension_dir="$repo_root/themes/vscode"
 themes_dir="$extension_dir/themes"
 tokens_file="$repo_root/tokens/tokens.json"
 package_file="$extension_dir/package.json"
-light_file="$themes_dir/claude-cream-color-theme.json"
-dark_file="$themes_dir/claude-cream-dark-color-theme.json"
+light_file="$themes_dir/inkshade-color-theme.json"
+dark_file="$themes_dir/inkshade-dark-color-theme.json"
 
 jq empty "$tokens_file" "$package_file" "$themes_dir"/*.json
 
@@ -55,19 +55,19 @@ do
 done
 
 jq -e '
-  .include == "./claude-cream-dark-color-theme.json"
-  and .name == "Claude Cream Dark Dimmed"
-' "$themes_dir/claude-cream-dark-dimmed-color-theme.json" >/dev/null
+  .include == "./inkshade-dark-color-theme.json"
+  and .name == "Inkshade Dark Dimmed"
+' "$themes_dir/inkshade-dark-dimmed-color-theme.json" >/dev/null
 
 jq -e '
-  .include == "./claude-cream-color-theme.json"
-  and .name == "Claude Cream High Contrast"
-' "$themes_dir/claude-cream-high-contrast-color-theme.json" >/dev/null
+  .include == "./inkshade-color-theme.json"
+  and .name == "Inkshade High Contrast"
+' "$themes_dir/inkshade-high-contrast-color-theme.json" >/dev/null
 
 jq -e '
-  .include == "./claude-cream-dark-color-theme.json"
-  and .name == "Claude Cream Dark High Contrast"
-' "$themes_dir/claude-cream-dark-high-contrast-color-theme.json" >/dev/null
+  .include == "./inkshade-dark-color-theme.json"
+  and .name == "Inkshade Dark High Contrast"
+' "$themes_dir/inkshade-dark-high-contrast-color-theme.json" >/dev/null
 
 for json_file in "$tokens_file" "$themes_dir"/*.json
 do
@@ -84,4 +84,4 @@ then
   exit 1
 fi
 
-printf '%s\n' "Claude Cream VS Code themes: validation passed (5 themes)"
+printf '%s\n' "Inkshade VS Code themes: validation passed (5 themes)"

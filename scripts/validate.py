@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Claude Cream tokens and hand-mapped theme assets."""
+"""Validate Inkshade tokens and hand-mapped theme assets."""
 
 from __future__ import annotations
 
@@ -122,7 +122,7 @@ def validate_vscode(tokens: dict[str, object]) -> None:
     }
     directory = ROOT / "themes" / "vscode" / "themes"
     for mode, suffix in suffixes.items():
-        theme = load_json(directory / f"claude-cream{suffix}-color-theme.json")
+        theme = load_json(directory / f"inkshade{suffix}-color-theme.json")
         editor = tokens["editor"][mode]
         colors = tokens["colors"][mode.split("-")[0]]
         ui = theme["colors"]
@@ -165,7 +165,7 @@ def validate_vscode(tokens: dict[str, object]) -> None:
 
 
 def validate_zed(tokens: dict[str, object]) -> None:
-    themes = load_json(ROOT / "themes" / "zed" / "claude-cream.json")["themes"]
+    themes = load_json(ROOT / "themes" / "zed" / "inkshade.json")["themes"]
     styles = {t["appearance"]: t["style"] for t in themes}
     if len(themes) != 2 or set(styles) != {"light", "dark"}:
         fail("zed: expected one light and one dark theme")
@@ -202,7 +202,7 @@ def validate_writing_themes(tokens: dict[str, object]) -> None:
     for mode, colors in tokens["colors"].items():
         syntax = tokens["syntax"][mode]
         editor = tokens["editor"][mode]
-        filename = "claude-theme.css" if mode == "light" else "claude-theme-dark.css"
+        filename = "inkshade-light.css" if mode == "light" else "inkshade-dark.css"
         typora = (ROOT / "themes" / "typora" / filename).read_text(encoding="utf-8")
         selector = "body" if mode == "light" else "body.theme-dark"
         block = obsidian.partition(selector + " {")[2].partition("}")[0]
@@ -222,8 +222,8 @@ def validate_writing_themes(tokens: dict[str, object]) -> None:
                 }
             else:
                 fields = {
-                    "--claude-code-bracket-bg": editor["find-match"],
-                    "--claude-code-bracket-color": editor["find-foreground"],
+                    "--inkshade-code-bracket-bg": editor["find-match"],
+                    "--inkshade-code-bracket-color": editor["find-foreground"],
                     "--text-selection": colors["text-selection"],
                     "--text-highlight-bg": colors["highlight"],
                     "--highlight-background": colors["search-hit"],
@@ -234,7 +234,7 @@ def validate_writing_themes(tokens: dict[str, object]) -> None:
 
 def validate_codex(tokens: dict[str, object]) -> None:
     for mode in ("light", "dark"):
-        path = ROOT / "themes" / "codex" / f"claude-cream-{mode}.theme"
+        path = ROOT / "themes" / "codex" / f"inkshade-{mode}.theme"
         content = path.read_text(encoding="utf-8")
         prefix = "codex-theme-v1:"
         if not content.startswith(prefix) or len(content.splitlines()) != 1:
@@ -258,7 +258,7 @@ def validate_codex(tokens: dict[str, object]) -> None:
 
 def validate_ghostty(tokens: dict[str, object]) -> None:
     for mode in ("light", "dark"):
-        path = ROOT / "themes" / "ghostty" / f"claude-cream-{mode}"
+        path = ROOT / "themes" / "ghostty" / f"inkshade-{mode}"
         content = path.read_text(encoding="utf-8")
         pairs = re.findall(r"^palette\s*=\s*(\d+)=([0-9a-fA-F]{6})$", content, re.MULTILINE)
         palette = {int(index): "#" + color for index, color in pairs}
@@ -305,7 +305,7 @@ def main() -> None:
         cwd=ROOT,
         check=True,
     )
-    print("Claude Cream cross-platform validation passed")
+    print("Inkshade cross-platform validation passed")
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="img/brand/logo.svg" width="76" height="76" alt="" />
-  <h1>Claude Cream</h1>
+  <img src="img/brand/logo.svg" width="76" height="76" alt="Inkshade logo" />
+  <h1>Inkshade</h1>
   <p>Warm ivory by day, charcoal by night. One palette for code, notes, and the terminal.</p>
   <p>
-    <a href="https://github.com/kakarrot-dev/claude-cream/tags"><img src="https://img.shields.io/github/v/tag/kakarrot-dev/claude-cream?sort=semver&amp;label=Version&amp;style=flat-square&amp;labelColor=403d36&amp;color=8a5a12" alt="Latest version" /></a>
+    <a href="https://github.com/kakarrot-dev/inkshade/tags"><img src="https://img.shields.io/github/v/tag/kakarrot-dev/inkshade?sort=semver&amp;label=Version&amp;style=flat-square&amp;labelColor=403d36&amp;color=8a5a12" alt="Latest version" /></a>
     <a href="tokens/tokens.json"><img src="https://img.shields.io/badge/Palette-Ivory%20%2B%20Amber-b7791f?style=flat-square&amp;labelColor=403d36" alt="Ivory and amber palette" /></a>
     <a href="#interface-preview"><img src="https://img.shields.io/badge/Mode-Light%20%2B%20Dark-2c6f75?style=flat-square&amp;labelColor=403d36" alt="Light and dark modes" /></a>
     <a href="themes"><img src="https://img.shields.io/badge/Assets-8%20families-29271d?style=flat-square&amp;labelColor=403d36" alt="8 asset families" /></a>
@@ -24,15 +24,17 @@
 
 ## Install
 
-[Download the main branch](https://github.com/kakarrot-dev/claude-cream/archive/refs/heads/main.zip) or clone the repository. Each theme works offline and installs independently. Back up any files you have customized before updating.
+[Download the main branch](https://github.com/kakarrot-dev/inkshade/archive/refs/heads/main.zip) or clone the repository. Each theme works offline and installs independently. Back up any files you have customized before updating.
+
+**Upgrading from Claude Cream?** Install Inkshade alongside your old files and select it in each app. Update editor overrides such as `[Inkshade Dark]`, both Zed theme names and the Ghostty `theme` line. In Obsidian, reapply Style Settings and update custom CSS variables from `--claude-*` to `--inkshade-*`. Reimport both Codex files. Keep your backups until you have checked both modes.
 
 | App and guide | What to install | How to enable it |
 | --- | --- | --- |
-| [Codex](themes/codex/README.md) | Copy the full line from each file, including `codex-theme-v1:` | In Settings → Appearance, import [Light](themes/codex/claude-cream-light.theme) and [Dark](themes/codex/claude-cream-dark.theme) separately |
-| [Cursor / VS Code](themes/vscode/README.md) | The [extension folder](themes/vscode) with all five modes | Run `Developer: Reload Window`, then choose `Claude Cream` in `Preferences: Color Theme` |
-| [Zed](themes/zed/README.md) | One [theme family](themes/zed/claude-cream.json) with both modes | Choose `Claude Cream Light` or `Claude Cream Dark` in the theme selector |
-| [Typora](themes/typora/README.md) | All three [CSS files](themes/typora), including `.claude-theme-base.css` | Save your work, restart Typora and choose `Claude Theme` or `Claude Theme Dark` |
-| [Obsidian](themes/obsidian/README.md) | The [theme folder](themes/obsidian) inside each vault | Choose `Claude Cream` under Settings → Appearance → Themes |
+| [Codex](themes/codex/README.md) | Copy the full line from each file, including `codex-theme-v1:` | In Settings → Appearance, import [Light](themes/codex/inkshade-light.theme) and [Dark](themes/codex/inkshade-dark.theme) separately |
+| [Cursor / VS Code](themes/vscode/README.md) | The [extension folder](themes/vscode) with all five modes | Run `Developer: Reload Window`, then choose `Inkshade` in `Preferences: Color Theme` |
+| [Zed](themes/zed/README.md) | One [theme family](themes/zed/inkshade.json) with both modes | Choose `Inkshade Light` or `Inkshade Dark` in the theme selector |
+| [Typora](themes/typora/README.md) | All three [CSS files](themes/typora), including `.inkshade-base.css` | Save your work, restart Typora and choose `Inkshade Light` or `Inkshade Dark` |
+| [Obsidian](themes/obsidian/README.md) | The [theme folder](themes/obsidian) inside each vault | Choose `Inkshade` under Settings → Appearance → Themes |
 | [Ghostty](themes/ghostty/README.md) | Both [terminal palettes](themes/ghostty) | Add the theme line below to your existing config and reload Ghostty |
 
 <details>
@@ -40,10 +42,10 @@
 
 Run only the block for your app from the repository root. The linked guides include Windows paths where supported.
 
-**Cursor / VS Code** · For VS Code, replace `.cursor` with `.vscode`. When updating, reuse your existing extension folder. Its top level should contain `package.json`.
+**Cursor / VS Code** · For VS Code, replace `.cursor` with `.vscode`. Use the Inkshade extension folder below. Its top level should contain `package.json`.
 
 ```bash
-THEME="$HOME/.cursor/extensions/kakarrot.claude-cream-1.0.0"
+THEME="$HOME/.cursor/extensions/kakarrot.inkshade-1.0.0"
 mkdir -p "$THEME"
 cp -R themes/vscode/. "$THEME/"
 ```
@@ -52,7 +54,7 @@ cp -R themes/vscode/. "$THEME/"
 
 ```bash
 mkdir -p "$HOME/.config/zed/themes"
-cp themes/zed/claude-cream.json "$HOME/.config/zed/themes/"
+cp themes/zed/inkshade.json "$HOME/.config/zed/themes/"
 ```
 
 **Typora** · On Linux use `$HOME/.config/Typora/themes`. Keep the hyphens in the filenames.
@@ -60,14 +62,14 @@ cp themes/zed/claude-cream.json "$HOME/.config/zed/themes/"
 ```bash
 THEME="$HOME/Library/Application Support/abnerworks.Typora/themes"
 mkdir -p "$THEME"
-cp themes/typora/*.css themes/typora/.claude-theme-base.css "$THEME/"
+cp themes/typora/*.css themes/typora/.inkshade-base.css "$THEME/"
 ```
 
-**Obsidian** · Replace the example path with an existing vault. The folder name must match the name in `manifest.json`, including the space.
+**Obsidian** · Replace the example path with an existing vault. The folder name must match the name in `manifest.json`.
 
 ```bash
 VAULT="/path/to/your/vault"
-THEME="$VAULT/.obsidian/themes/Claude Cream"
+THEME="$VAULT/.obsidian/themes/Inkshade"
 mkdir -p "$THEME"
 cp -R themes/obsidian/. "$THEME/"
 ```
@@ -76,13 +78,13 @@ cp -R themes/obsidian/. "$THEME/"
 
 ```bash
 mkdir -p "$HOME/.config/ghostty/themes"
-cp themes/ghostty/claude-cream-light themes/ghostty/claude-cream-dark "$HOME/.config/ghostty/themes/"
+cp themes/ghostty/inkshade-light themes/ghostty/inkshade-dark "$HOME/.config/ghostty/themes/"
 ```
 
 Set the following line in your active Ghostty config. The optional [full configuration](themes/ghostty/config.ghostty) also changes shortcuts and clipboard behavior. Merge only the settings you want.
 
 ```ini
-theme = light:claude-cream-light,dark:claude-cream-dark
+theme = light:inkshade-light,dark:inkshade-dark
 ```
 
 </details>
@@ -108,7 +110,7 @@ Open the [Markdown sample](markdown-showcase.md) in both apps. Select part of a 
 
 ### Code and terminal
 
-Start with **Claude Cream** or **Claude Cream Dark**. For a quieter dark palette, try **Dark Dimmed**. Both light and dark modes also have a **High Contrast** variant. The comparison below uses Cursor’s TextMate grammars. Language services can change the colors you see in an editor.
+Start with **Inkshade** or **Inkshade Dark**. For a quieter dark palette, try **Dark Dimmed**. Both light and dark modes also have a **High Contrast** variant. The comparison below uses Cursor’s TextMate grammars. Language services can change the colors you see in an editor.
 
 In the [TypeScript sample](themes/vscode/fixtures/visual-test.ts#L19-L24), compare the search match on line 20, the current line at 22 and the selected expression on line 23.
 
@@ -155,4 +157,4 @@ The [image guides](themes/image-generation/README.md) cover [illustrations](them
 
 Inspired by [Claude](https://claude.com), [Claude Warm](https://github.com/amm10090/claude-warm-obsidian-theme), [Lapis](https://github.com/YiNNx/typora-theme-lapis), [Minimal](https://github.com/kepano/obsidian-minimal) and [GitHub’s VS Code themes](https://github.com/primer/github-vscode-theme).
 
-[MIT license](LICENSE) · [KAKARROT](https://github.com/kakarrot-dev) · [Report an issue](https://github.com/kakarrot-dev/claude-cream/issues)
+[MIT license](LICENSE) · [KAKARROT](https://github.com/kakarrot-dev) · [Report an issue](https://github.com/kakarrot-dev/inkshade/issues)

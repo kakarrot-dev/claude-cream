@@ -1,4 +1,4 @@
-# Claude Cream for Typora
+# Inkshade for Typora
 
 面向长文写作与 Markdown 阅读的暖色双主题，正文使用系统中文字体，代码使用 JetBrains Mono。
 
@@ -6,22 +6,22 @@
 
 | 文件 | 用途 |
 |---|---|
-| `claude-theme.css` | Light 主题入口 |
-| `claude-theme-dark.css` | Dark 主题入口 |
-| `.claude-theme-base.css` | 两种模式共享的排版与组件样式 |
+| `inkshade-light.css` | Light 主题入口 |
+| `inkshade-dark.css` | Dark 主题入口 |
+| `.inkshade-base.css` | 两种模式共享的排版与组件样式 |
 
 ## 安装
 
 macOS：
 
 ```bash
-cp themes/typora/*.css themes/typora/.claude-theme-base.css \
+cp themes/typora/*.css themes/typora/.inkshade-base.css \
   "$HOME/Library/Application Support/abnerworks.Typora/themes/"
 ```
 
 Windows 使用 `%APPDATA%\Typora\themes\`，Linux 使用 `~/.config/Typora/themes/`。
 
-重启 Typora 后，在主题菜单选择 `Claude Theme` 或 `Claude Theme Dark`。
+重启 Typora 后，在主题菜单选择 `Inkshade Light` 或 `Inkshade Dark`。
 
 ## 设计映射
 

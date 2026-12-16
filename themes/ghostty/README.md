@@ -1,4 +1,4 @@
-# Claude Cream for Ghostty
+# Inkshade for Ghostty
 
 面向终端与 AI CLI 长文本阅读的暖色 Light / Dark 主题，并提供一份可选的 Ghostty 完整配置参考。
 
@@ -6,22 +6,22 @@
 
 | 文件 | 用途 |
 |---|---|
-| `claude-cream-light` | Light 调色板与 ANSI 16 色 |
-| `claude-cream-dark` | Dark 调色板与 ANSI 16 色 |
+| `inkshade-light` | Light 调色板与 ANSI 16 色 |
+| `inkshade-dark` | Dark 调色板与 ANSI 16 色 |
 | `config.ghostty` | 字体、窗口、滚动、剪贴板和快捷键配置 |
 
 ## 安装
 
 ```bash
 mkdir -p "$HOME/.config/ghostty/themes"
-cp themes/ghostty/claude-cream-light themes/ghostty/claude-cream-dark \
+cp themes/ghostty/inkshade-light themes/ghostty/inkshade-dark \
   "$HOME/.config/ghostty/themes/"
 ```
 
 在现有 `~/.config/ghostty/config` 中加入：
 
 ```ini
-theme = light:claude-cream-light,dark:claude-cream-dark
+theme = light:inkshade-light,dark:inkshade-dark
 ```
 
 重启 Ghostty 后，配色会随系统外观切换，无需安装整份配置。

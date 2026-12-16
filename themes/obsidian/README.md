@@ -1,4 +1,4 @@
-# Claude Cream for Obsidian
+# Inkshade for Obsidian
 
 面向知识库阅读与编辑的暖色双模式主题，跟随 Obsidian 原生 Light / Dark 外观切换。
 
@@ -17,14 +17,14 @@
 
 ```bash
 VAULT="/path/to/your/vault"
-THEME="$VAULT/.obsidian/themes/Claude Cream"
+THEME="$VAULT/.obsidian/themes/Inkshade"
 mkdir -p "$THEME"
 cp -R themes/obsidian/. "$THEME/"
 ```
 
-主题文件夹名和 `manifest.json` 的 `name` 都应为 `Claude Cream`。如果旧版目录名是 `claude-cream`，升级时请改用新目录名，重新选择主题。
+主题文件夹名和 `manifest.json` 的 `name` 都应为 `Inkshade`。从旧版迁移时，将新主题单独安装在此目录，在 Style Settings 中重新应用个性化配置。
 
-进入 Obsidian 的“设置 → 外观 → 主题”，选择 `Claude Cream`。如需调整页宽、字号和强调色，可安装 Style Settings 插件。
+进入 Obsidian 的“设置 → 外观 → 主题”，选择 `Inkshade`。如需调整页宽、字号和强调色，可安装 Style Settings 插件。
 
 ## 设计映射
 

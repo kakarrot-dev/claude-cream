@@ -1,5 +1,5 @@
 # ============================================================
-#  Claude Cream Light — Ghostty Theme
+#  Inkshade Light — Ghostty Theme
 #  暖象牙画布 + 琥珀金强调 + 暖褐文字
 #  映射自 tokens/tokens.json
 # ============================================================
@@ -19,7 +19,7 @@ selection-foreground = 29271d
 
 # ── ANSI 16 色 ────────────────────────────────────────────────
 # 0-7 标准色，8-15 亮色变体
-# 设计原则：Claude token 优先（primary/accent-teal/accent-amber/success/warning/error）
+# 设计原则：Inkshade token 优先（primary/accent-teal/accent-amber/success/warning/error）
 # 未定义的槽位用调色板衍生色补齐
 
 # 0  Black / 深墨

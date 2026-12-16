@@ -1,10 +1,10 @@
-# Claude Cream
+# Inkshade
 
 ## Typography and emphasis
 
-Claude Cream is a **warm editorial theme** for long coding sessions. It keeps
+Inkshade is a **warm editorial theme** for long coding sessions. It keeps
 _supporting text quiet_, marks ~~obsolete behavior~~, and highlights
-[project documentation](https://github.com/kakarrot-dev/claude-cream).
+[project documentation](https://github.com/kakarrot-dev/inkshade).
 
 > Focus should be visible without turning every surface into a colored card.
 
@@ -16,7 +16,7 @@ Inline code such as `editor.lineHighlightBackground` must remain plain text,
 not a badge or button.
 
 ```ts
-const theme: Theme = await loadTheme('claude-cream')
+const theme: Theme = await loadTheme('inkshade')
 ```
 
 | Mode | Purpose |

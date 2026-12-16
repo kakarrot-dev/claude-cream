@@ -2,11 +2,11 @@
 
 Open this folder in Cursor or VS Code and switch through:
 
-1. Claude Cream
-2. Claude Cream Dark
-3. Claude Cream Dark Dimmed
-4. Claude Cream High Contrast
-5. Claude Cream Dark High Contrast
+1. Inkshade
+2. Inkshade Dark
+3. Inkshade Dark Dimmed
+4. Inkshade High Contrast
+5. Inkshade Dark High Contrast
 
 ## Check each file
 

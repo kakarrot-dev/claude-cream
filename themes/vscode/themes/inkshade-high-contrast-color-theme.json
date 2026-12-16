@@ -1,8 +1,8 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Claude Cream High Contrast",
+  "name": "Inkshade High Contrast",
   "type": "light",
-  "include": "./claude-cream-color-theme.json",
+  "include": "./inkshade-color-theme.json",
   "colors": {
     "contrastActiveBorder": "#7c4f0e",
     "contrastBorder": "#8a7d65",

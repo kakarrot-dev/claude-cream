@@ -1,4 +1,4 @@
-# Claude Cream for Cursor / VS Code
+# Inkshade for Cursor / VS Code
 
 暖象牙、暖炭灰与克制琥珀金编辑器主题。Cursor 与 Visual Studio Code 共用同一份扩展目录，不需要 npm、`.vsix` 或扩展市场。
 
@@ -6,22 +6,22 @@
 
 | 主题 | 用途 |
 |---|---|
-| Claude Cream | 暖象牙日间模式 |
-| Claude Cream Dark | 默认暖炭灰深色模式 |
-| Claude Cream Dark Dimmed | 夜间低刺激模式 |
-| Claude Cream High Contrast | 浅色高对比模式 |
-| Claude Cream Dark High Contrast | 深色高对比模式 |
+| Inkshade | 暖象牙日间模式 |
+| Inkshade Dark | 默认暖炭灰深色模式 |
+| Inkshade Dark Dimmed | 夜间低刺激模式 |
+| Inkshade High Contrast | 浅色高对比模式 |
+| Inkshade Dark High Contrast | 深色高对比模式 |
 
 ## 从 GitHub 安装
 
-通过 Git clone 或 GitHub 的 Download ZIP 获取仓库，在仓库根目录执行对应命令。更新前请备份自己改过的主题文件。如果已有同版本目录（例如带 `-universal` 后缀），直接使用原目录作为目标，避免重复安装。
+通过 Git clone 或 GitHub 的 Download ZIP 获取仓库，在仓库根目录执行对应命令。更新前请备份自己改过的主题文件。如果已有同版本的 Inkshade 目录（例如带 `-universal` 后缀），直接使用原目录作为目标，避免重复安装。
 
 ### macOS / Linux
 
 Cursor：
 
 ```bash
-THEME="$HOME/.cursor/extensions/kakarrot.claude-cream-1.0.0"
+THEME="$HOME/.cursor/extensions/kakarrot.inkshade-1.0.0"
 mkdir -p "$THEME"
 cp -R themes/vscode/. "$THEME/"
 ```
@@ -29,7 +29,7 @@ cp -R themes/vscode/. "$THEME/"
 VS Code：
 
 ```bash
-THEME="$HOME/.vscode/extensions/kakarrot.claude-cream-1.0.0"
+THEME="$HOME/.vscode/extensions/kakarrot.inkshade-1.0.0"
 mkdir -p "$THEME"
 cp -R themes/vscode/. "$THEME/"
 ```
@@ -39,7 +39,7 @@ cp -R themes/vscode/. "$THEME/"
 Cursor：
 
 ```powershell
-$target = "$env:USERPROFILE\.cursor\extensions\kakarrot.claude-cream-1.0.0"
+$target = "$env:USERPROFILE\.cursor\extensions\kakarrot.inkshade-1.0.0"
 New-Item -ItemType Directory -Force -Path $target | Out-Null
 Copy-Item -Path 'themes\vscode\*' -Destination $target -Recurse -Force
 ```
@@ -47,7 +47,7 @@ Copy-Item -Path 'themes\vscode\*' -Destination $target -Recurse -Force
 VS Code：
 
 ```powershell
-$target = "$env:USERPROFILE\.vscode\extensions\kakarrot.claude-cream-1.0.0"
+$target = "$env:USERPROFILE\.vscode\extensions\kakarrot.inkshade-1.0.0"
 New-Item -ItemType Directory -Force -Path $target | Out-Null
 Copy-Item -Path 'themes\vscode\*' -Destination $target -Recurse -Force
 ```
@@ -74,7 +74,7 @@ Copy-Item -Path 'themes\vscode\*' -Destination $target -Recurse -Force
 ```json
 {
   "workbench.colorCustomizations": {
-    "[Claude Cream Dark]": {
+    "[Inkshade Dark]": {
       "editor.lineHighlightBackground": "#343533"
     }
   }

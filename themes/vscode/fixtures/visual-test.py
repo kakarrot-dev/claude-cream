@@ -1,4 +1,4 @@
-"""Claude Cream Python syntax fixture."""
+"""Inkshade Python syntax fixture."""
 
 from dataclasses import dataclass
 from pathlib import Path

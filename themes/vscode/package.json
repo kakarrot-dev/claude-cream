@@ -1,45 +1,45 @@
 {
-  "name": "claude-cream",
-  "displayName": "Claude Cream",
+  "name": "inkshade",
+  "displayName": "Inkshade",
   "description": "Warm ivory and charcoal themes for Cursor and Visual Studio Code.",
   "version": "1.0.0",
   "publisher": "kakarrot",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kakarrot-dev/claude-cream"
+    "url": "https://github.com/kakarrot-dev/inkshade"
   },
   "bugs": {
-    "url": "https://github.com/kakarrot-dev/claude-cream/issues"
+    "url": "https://github.com/kakarrot-dev/inkshade/issues"
   },
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Themes"],
   "contributes": {
     "themes": [
       {
-        "label": "Claude Cream",
+        "label": "Inkshade",
         "uiTheme": "vs",
-        "path": "./themes/claude-cream-color-theme.json"
+        "path": "./themes/inkshade-color-theme.json"
       },
       {
-        "label": "Claude Cream Dark",
+        "label": "Inkshade Dark",
         "uiTheme": "vs-dark",
-        "path": "./themes/claude-cream-dark-color-theme.json"
+        "path": "./themes/inkshade-dark-color-theme.json"
       },
       {
-        "label": "Claude Cream Dark Dimmed",
+        "label": "Inkshade Dark Dimmed",
         "uiTheme": "vs-dark",
-        "path": "./themes/claude-cream-dark-dimmed-color-theme.json"
+        "path": "./themes/inkshade-dark-dimmed-color-theme.json"
       },
       {
-        "label": "Claude Cream High Contrast",
+        "label": "Inkshade High Contrast",
         "uiTheme": "hc-light",
-        "path": "./themes/claude-cream-high-contrast-color-theme.json"
+        "path": "./themes/inkshade-high-contrast-color-theme.json"
       },
       {
-        "label": "Claude Cream Dark High Contrast",
+        "label": "Inkshade Dark High Contrast",
         "uiTheme": "hc-black",
-        "path": "./themes/claude-cream-dark-high-contrast-color-theme.json"
+        "path": "./themes/inkshade-dark-high-contrast-color-theme.json"
       }
     ]
   }

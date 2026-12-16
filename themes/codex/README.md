@@ -1,14 +1,14 @@
-# Claude Cream for Codex
+# Inkshade for Codex
 
-Codex 的 Claude Cream 浅色与深色主题。界面色、字体和语义色均映射自 [`../../tokens/tokens.json`](../../tokens/tokens.json)。
+Codex 的 Inkshade 浅色与深色主题。界面色、字体和语义色均映射自 [`../../tokens/tokens.json`](../../tokens/tokens.json)。
 
 ## 导入
 
 Codex 会分别保存浅色与深色主题，因此需要导入两次：
 
 1. 打开 Codex → 设置 → 外观。
-2. 在“浅色主题”中点击“导入”，粘贴 [`claude-cream-light.theme`](claude-cream-light.theme) 的完整单行内容。
-3. 在“深色主题”中点击“导入”，粘贴 [`claude-cream-dark.theme`](claude-cream-dark.theme) 的完整单行内容。
+2. 在“浅色主题”中点击“导入”，粘贴 [`inkshade-light.theme`](inkshade-light.theme) 的完整单行内容。
+3. 在“深色主题”中点击“导入”，粘贴 [`inkshade-dark.theme`](inkshade-dark.theme) 的完整单行内容。
 4. 将外观模式设为“系统”，即可随系统自动切换。
 
 两套主题均设置 `opaqueWindows: true`，减少桌面背景对侧边栏明暗的影响。UI 字体使用 `PingFang SC`，代码字体使用 `JetBrains Mono`，未安装代码字体时由 Codex 使用本机后备字体。
@@ -24,7 +24,7 @@ Codex 会分别保存浅色与深色主题，因此需要导入两次：
 | `semanticColors.diffRemoved` | `#7c1b13` | `#ea928a` | `colors.*.error` |
 | `semanticColors.skill` | `#2c6f75` | `#75b5bc` | `colors.*.accent-teal` |
 
-`contrast` 分别设为 `52` 与 `60`，以保留奶油纸张的柔和层次，并让深色模式中的边界清晰可辨。代码高亮基于 Codex 内置 `Absolutely` 主题，界面色仍由 Claude Cream 覆盖。
+`contrast` 分别设为 `52` 与 `60`，以保留奶油纸张的柔和层次，并让深色模式中的边界清晰可辨。代码高亮基于 Codex 内置 `Absolutely` 主题，界面色仍由 Inkshade 覆盖。
 
 ## 兼容性
 

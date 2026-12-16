@@ -1,10 +1,10 @@
 {
   "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
-  "name": "Claude Cream",
+  "name": "Inkshade",
   "author": "KAKARROT",
   "themes": [
     {
-      "name": "Claude Cream Light",
+      "name": "Inkshade Light",
       "appearance": "light",
       "style": {
         "accents": [
@@ -193,7 +193,7 @@
       }
     },
     {
-      "name": "Claude Cream Dark",
+      "name": "Inkshade Dark",
       "appearance": "dark",
       "style": {
         "accents": [

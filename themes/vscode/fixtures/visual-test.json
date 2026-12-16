@@ -1,5 +1,5 @@
 {
-  "name": "Claude Cream",
+  "name": "Inkshade",
   "version": "0.2.0",
   "enabled": true,
   "deprecated": null,
@@ -11,7 +11,7 @@
     "dark-high-contrast"
   ],
   "metadata": {
-    "homepage": "https://github.com/kakarrot-dev/claude-cream",
+    "homepage": "https://github.com/kakarrot-dev/inkshade",
     "minimumContrast": 4.5,
     "offline": true
   }

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-本文件是 Claude Cream 仓库根目录的项目级 AI Coding Agent 规范。
+本文件是 Inkshade 仓库根目录的项目级 AI Coding Agent 规范。
 
 适用工具：
 
@@ -19,7 +19,7 @@
 ### 项目名称
 
 ```text
-Claude Cream
+Inkshade
 ```
 
 ### 项目定位
@@ -141,11 +141,11 @@ Design Tokens（JSON）→ Cursor / VS Code Theme JSON、Zed Theme JSON、Typora
 python3 scripts/validate.py
 ```
 
-单独检查 Cursor / VS Code 可运行 `themes/vscode/scripts/validate-theme.sh`，检查 Zed 主题的 JSON 语法可运行 `jq empty themes/zed/claude-cream.json`。
+单独检查 Cursor / VS Code 可运行 `themes/vscode/scripts/validate-theme.sh`，检查 Zed 主题的 JSON 语法可运行 `jq empty themes/zed/inkshade.json`。
 
 ### 客户端验证
 
-按[安装指南](README.zh-CN.md#安装)只安装需要验证的主题，更新前备份自定义文件。Cursor / VS Code 更新时沿用已有扩展目录。打开客户端，切换明暗模式并对照[界面预览](README.zh-CN.md#界面预览)检查效果。
+按[安装指南](README.zh-CN.md#安装)只安装需要验证的主题，更新前备份自定义文件。Cursor / VS Code 更新时沿用同版本的 Inkshade 扩展目录。打开客户端，切换明暗模式并对照[界面预览](README.zh-CN.md#界面预览)检查效果。
 
 ### Lint
 
@@ -600,7 +600,7 @@ Plan 必须具体到可以执行和验证，避免使用「完善功能」「优
 1. 确认 `tokens/tokens.json` 与目标主题文件一致
 2. 修改 Codex 时校验 `codex-theme-v1:` 前缀、JSON schema、Light/Dark variant 与 token 映射
 3. 修改 Cursor / VS Code 时运行 `themes/vscode/scripts/validate-theme.sh`
-4. 修改 Zed 时运行 `jq empty themes/zed/claude-cream.json`，并按官方 `themes/v0.2.0` schema 检查字段、Light/Dark 对称性与 token 映射
+4. 修改 Zed 时运行 `jq empty themes/zed/inkshade.json`，并按官方 `themes/v0.2.0` schema 检查字段、Light/Dark 对称性与 token 映射
 5. 检查 Typora 主题文件名是否使用连字符
 6. 需要时导入或 `cp` 到目标客户端并目视核对
 7. `git diff --check`
@@ -827,7 +827,7 @@ Git：
 
 ---
 
-## 21. Claude Cream 特有规则
+## 21. Inkshade 特有规则
 
 ### 21.1 设计原则与 Token SSOT
 
@@ -851,10 +851,10 @@ Git：
 | --- | --- |
 | Codex | 将 `themes/codex/*.theme` 的完整内容分别导入浅色与深色主题 |
 | Typora | `cp` 主题 CSS 到各系统 Typora themes 目录 |
-| Obsidian | `cp -R themes/obsidian` 到目标 vault 的 `.obsidian/themes/Claude Cream` |
+| Obsidian | `cp -R themes/obsidian` 到目标 vault 的 `.obsidian/themes/Inkshade` |
 | Ghostty | 按[安装指南](themes/ghostty/README.md#安装)复制两份色板到 `~/.config/ghostty/themes/`，只在现有配置中更新 `theme`，保留其他设置 |
-| Cursor / VS Code | 从 GitHub 下载后复制 `themes/vscode` 到对应 `extensions/kakarrot.claude-cream-<version>` |
-| Zed | `cp themes/zed/claude-cream.json` 到 `~/.config/zed/themes/` |
+| Cursor / VS Code | 从 GitHub 下载后复制 `themes/vscode` 到对应 `extensions/kakarrot.inkshade-<version>` |
+| Zed | `cp themes/zed/inkshade.json` 到 `~/.config/zed/themes/` |
 
 ### 21.3 Codex 主题约束
 
@@ -875,17 +875,17 @@ Git：
 - `editor` 与 `syntax` 五模式必须保持同名字段。
 - 修改后运行 `themes/vscode/scripts/validate-theme.sh`。
 - 实际视觉验收使用 `themes/vscode/fixtures/`，至少检查 Python、TypeScript、JSON、Markdown、Diff、终端、Command Palette 与 Peek / Debug。
-- 全局 `workbench.colorCustomizations` 会覆盖主题；只针对某主题的调整必须限定到 `[Claude Cream ...]`。
+- 全局 `workbench.colorCustomizations` 会覆盖主题；只针对某主题的调整必须限定到 `[Inkshade ...]`。
 
 ### 21.5 Typora 文件名必须连字符
 
-- Typora 主题文件名必须使用连字符（hyphen），例如 `claude-theme.css`。
+- Typora 主题文件名必须使用连字符（hyphen），例如 `inkshade-light.css`。
 - 禁止下划线文件名，否则 Typora 无法加载。
 - 新增或重命名 Typora 主题文件时先检查此约束。
 
 ### 21.6 Zed 主题约束
 
-- 本地主题保存为 `themes/zed/claude-cream.json`，一个主题族同时包含 `Claude Cream Light` 与 `Claude Cream Dark`。
+- 本地主题保存为 `themes/zed/inkshade.json`，一个主题族同时包含 `Inkshade Light` 与 `Inkshade Dark`。
 - 主题必须使用 Zed 官方 `https://zed.dev/schema/themes/v0.2.0.json` schema。
 - Light / Dark 的 `style` 字段必须对称，语法高亮分别映射自 `syntax.light` / `syntax.dark`。
 - 编辑器表面映射自 `editor.light` / `editor.dark`，文本、边框和状态色映射自 `colors.light` / `colors.dark`。

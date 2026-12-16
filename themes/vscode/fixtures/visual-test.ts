@@ -14,7 +14,7 @@ enum ThemeMode {
   Dark = 'dark',
 }
 
-const versionPattern = /cream-(?<version>\d+)/i
+const versionPattern = /inkshade-(?<version>\d+)/i
 
 export async function resolveTheme<T extends ThemeMode>(
   profile: ThemeProfile<T>,

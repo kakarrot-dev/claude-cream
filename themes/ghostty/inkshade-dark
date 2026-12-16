@@ -1,5 +1,5 @@
 # ============================================================
-#  Claude Cream Dark — Ghostty Theme
+#  Inkshade Dark — Ghostty Theme
 #  暖炭灰底 + 柔和金强调 + 米白文字
 #  映射自 tokens/tokens.json
 # ============================================================
@@ -17,7 +17,7 @@ cursor-text  = 2a1e1b
 selection-background = 736347
 selection-foreground = f8f7f2
 
-# ── ANSI 16 色（Dark 变体：整体提亮 + 保持 Claude 色调）──────
+# ── ANSI 16 色（Dark 变体：整体提亮 + 保持 Inkshade 色调）──────
 
 # 0  Black / 更深底
 palette = 0=1f201f

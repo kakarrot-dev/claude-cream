@@ -1,11 +1,11 @@
 /*
- * Claude Cream — Typora Theme (Light)
+ * Inkshade — Typora Theme (Light)
  * Inspired by Claude.com warm-canvas editorial design
  * Author: KAKARROT
  * License: MIT
  */
 
-@import url(".claude-theme-base.css");
+@import url(".inkshade-base.css");
 
 /* ============================================================
    1. :root — CSS Variables (from tokens.json)

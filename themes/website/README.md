@@ -1,4 +1,4 @@
-# Claude Cream Website Theme
+# Inkshade Website Theme
 
 `theme.css` 保存 Website 类型的 Light / Dark 色彩 Token，与 Typora、Obsidian、Ghostty 主题并列管理。
 

@@ -1,15 +1,15 @@
 # ============================================================
-#  Ghostty — AI CLI 沉浸式开发配置 (Claude Cream 配色 · Light/Dark 自适应)
+#  Ghostty — AI CLI 沉浸式开发配置 (Inkshade 配色 · Light/Dark 自适应)
 #  适配: Claude Code / Codex CLI / Gemini CLI
 #  跟随系统外观自动切换亮/暗主题
 # ============================================================
 
 
-# ── 自动主题切换（Claude Cream 双模式）────────────────────────
-# Light  → Claude Cream Light（暖象牙底 #f5f3e9 + 琥珀金 #b7791f）
-# Dark   → Claude Cream Dark（暖炭灰底 #2d2e2d + 柔和金 #e6bf7a）
+# ── 自动主题切换（Inkshade 双模式）────────────────────────
+# Light  → Inkshade Light（暖象牙底 #f5f3e9 + 琥珀金 #b7791f）
+# Dark   → Inkshade Dark（暖炭灰底 #2d2e2d + 柔和金 #e6bf7a）
 # 将两份主题文件放入 Ghostty 的 themes 目录
-theme = light:claude-cream-light,dark:claude-cream-dark
+theme = light:inkshade-light,dark:inkshade-dark
 window-theme = auto
 
 

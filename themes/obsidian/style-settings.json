@@ -1,21 +1,21 @@
 {
-  "claude-cream-theme": {
-    "title": "Claude Cream",
-    "description": "Theme settings for Claude Cream",
+  "inkshade-theme": {
+    "title": "Inkshade",
+    "description": "Theme settings for Inkshade",
     "advanced": {
       "title": "Advanced",
       "description": "Fine-tune the theme appearance"
     }
   },
-  "claude-cream-theme__accent": {
+  "inkshade-theme__accent": {
     "title": "Accent Color",
     "description": "Choose your accent color",
     "type": "variable-select",
-    "defaultValue": "var(--claude-primary)",
+    "defaultValue": "var(--inkshade-primary)",
     "options": [
       {
         "label": "Amber (default)",
-        "value": "var(--claude-primary)"
+        "value": "var(--inkshade-primary)"
       },
       {
         "label": "Teal",
@@ -34,7 +34,7 @@
     "ca-var": "--interactive-accent",
     "target": "--interactive-accent"
   },
-  "claude-cream-theme__font-size": {
+  "inkshade-theme__font-size": {
     "title": "Body Font Size",
     "type": "variable-number-slider",
     "defaultValue": 16,
@@ -46,7 +46,7 @@
     "ca-var": "--font-text-size",
     "target": "--font-text-size"
   },
-  "claude-cream-theme__code-size": {
+  "inkshade-theme__code-size": {
     "title": "Code Font Size",
     "type": "variable-number-slider",
     "defaultValue": 14,
@@ -58,7 +58,7 @@
     "ca-var": "--font-monospace-size",
     "target": "--font-monospace-size"
   },
-  "claude-cream-theme__line-width": {
+  "inkshade-theme__line-width": {
     "title": "Page Width",
     "type": "variable-number-slider",
     "defaultValue": 760,
@@ -70,7 +70,7 @@
     "ca-var": "--line-width",
     "target": "--line-width"
   },
-  "claude-cream-theme__rounded": {
+  "inkshade-theme__rounded": {
     "title": "Roundness Strength",
     "type": "variable-select",
     "defaultValue": "var(--radius-m)",
@@ -92,15 +92,15 @@
     "ca-var": "--radius-m",
     "target": "--radius-m"
   },
-  "claude-cream-theme__show-line-numbers": {
+  "inkshade-theme__show-line-numbers": {
     "title": "Show Line Numbers",
     "type": "class-toggle",
     "defaultValue": false,
     "description": "Toggle line numbers in code blocks",
     "scope": "body",
-    "addIsActive": "claude-show-line-numbers"
+    "addIsActive": "inkshade-show-line-numbers"
   },
-  "claude-cream-theme__heading-font": {
+  "inkshade-theme__heading-font": {
     "title": "Heading Font",
     "type": "variable-select",
     "defaultValue": "var(--font-text)",
