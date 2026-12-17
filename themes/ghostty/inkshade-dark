@@ -25,8 +25,8 @@ palette = 0=1f201f
 palette = 1=ea928a
 # 2  Green
 palette = 2=98c379
-# 3  Yellow
-palette = 3=e5c07b
+# 3  Yellow / 警告色
+palette = 3=f4a261
 # 4  Blue
 palette = 4=89a8ce
 # 5  Magenta

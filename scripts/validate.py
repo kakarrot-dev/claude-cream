@@ -91,8 +91,14 @@ def validate_token_shape(tokens: dict[str, object]) -> None:
 
 def validate_contrast(tokens: dict[str, object]) -> None:
     for mode, colors in tokens["colors"].items():
-        for role in ("body", "muted", "text-accent", "text-accent-hover"):
-            require_contrast(f"colors.{mode}.{role}", colors[role], colors["canvas"])
+        editor = tokens["editor"][mode]
+        require_color(f"editor.{mode}.foreground-muted", editor["foreground-muted"], colors["muted"])
+        require_color(f"editor.{mode}.foreground-subtle", editor["foreground-subtle"], colors["muted-soft"])
+        if colors["warning"].lower() in (colors["primary"].lower(), colors["text-accent"].lower()):
+            fail(f"colors.{mode}: warning must be distinct from primary and text-accent")
+        for surface in ("canvas", "surface-soft", "surface-card", "surface-cream-strong", "surface-code"):
+            for role in ("body", "muted", "muted-soft", "warning", "text-accent", "text-accent-hover"):
+                require_contrast(f"colors.{mode}.{role} on {surface}", colors[role], colors[surface])
         for role in ("text-accent", "text-accent-hover"):
             require_contrast(f"button.{mode}.{role}", colors["on-primary"], colors[role])
 
@@ -109,7 +115,7 @@ def validate_contrast(tokens: dict[str, object]) -> None:
                 require_contrast(f"syntax.{mode}.{role} on {surface}", color, editor[surface])
 
 
-def validate_vscode(tokens: dict[str, object]) -> None:
+def validate_vscode(tokens: dict[str, object], ansi_blue: dict[str, str]) -> None:
     suffixes = {
         "light": "", "dark": "-dark", "dark-dimmed": "-dark-dimmed",
         "light-high-contrast": "-high-contrast", "dark-high-contrast": "-dark-high-contrast",
@@ -124,11 +130,13 @@ def validate_vscode(tokens: dict[str, object]) -> None:
     for mode, suffix in suffixes.items():
         theme = load_json(directory / f"inkshade{suffix}-color-theme.json")
         editor = tokens["editor"][mode]
-        colors = tokens["colors"][mode.split("-")[0]]
+        variant = mode.split("-")[0]
+        colors = tokens["colors"][variant]
         ui = theme["colors"]
         if "include" in theme:
             ui = {**load_json(directory / theme["include"])["colors"], **ui}
         fields = {
+            "descriptionForeground": editor["foreground-muted"],
             "editor.background": editor["canvas-default"],
             "editor.foreground": editor["foreground-default"],
             "editor.lineHighlightBackground": editor["line-highlight"],
@@ -137,14 +145,34 @@ def validate_vscode(tokens: dict[str, object]) -> None:
             "editor.findMatchBackground": editor["find-match"],
             "editor.findMatchHighlightBackground": editor["find-highlight"],
             "editor.findMatchForeground": editor["find-foreground"],
+            "editorWarning.foreground": colors["warning"],
+            "notificationsWarningIcon.foreground": colors["warning"],
+            "debugConsole.warningForeground": colors["warning"],
+            "terminal.ansiYellow": colors["warning"],
+            "terminal.ansiBlue": ansi_blue[variant],
+            "terminal.ansiCyan": colors["accent-teal"],
+            "terminal.ansiBrightBlue": colors["ansi-bright-blue"],
+            "terminal.ansiBrightCyan": colors["ansi-bright-cyan"],
             "button.background": colors["text-accent"],
             "button.hoverBackground": colors["text-accent-hover"],
             "button.foreground": colors["on-primary"],
         }
+        if mode == "light":
+            fields["tab.inactiveForeground"] = colors["muted"]
+            fields["terminal.ansiBrightBlack"] = colors["muted"]
         if mode.endswith("high-contrast"):
             fields["editor.selectionForeground"] = editor["foreground-default"]
+            fields["tab.unfocusedInactiveForeground"] = ui["tab.inactiveForeground"]
+        else:
+            fields["tab.unfocusedInactiveForeground"] = colors["muted-soft"]
         for key, value in fields.items():
             require_color(f"vscode.{mode}.{key}", ui.get(key), value)
+        for key in ("tab.inactiveForeground", "tab.unfocusedInactiveForeground"):
+            require_contrast(f"vscode.{mode}.{key}", ui[key], ui["tab.inactiveBackground"])
+        for surface in ("editor.background", "editor.lineHighlightBackground"):
+            require_contrast(f"vscode.{mode}.warning on {surface}", ui["editorWarning.foreground"], ui[surface])
+        for key in ("terminal.ansiBlue", "terminal.ansiCyan", "terminal.ansiYellow"):
+            require_contrast(f"vscode.{mode}.{key}", ui[key], ui["terminal.background"])
 
         textmate = {
             scope: rule["settings"].get("foreground")
@@ -164,7 +192,7 @@ def validate_vscode(tokens: dict[str, object]) -> None:
                 require_color(f"vscode.{mode}.semantic.{role}", value, color)
 
 
-def validate_zed(tokens: dict[str, object]) -> None:
+def validate_zed(tokens: dict[str, object], ansi_blue: dict[str, str]) -> None:
     themes = load_json(ROOT / "themes" / "zed" / "inkshade.json")["themes"]
     styles = {t["appearance"]: t["style"] for t in themes}
     if len(themes) != 2 or set(styles) != {"light", "dark"}:
@@ -172,19 +200,38 @@ def validate_zed(tokens: dict[str, object]) -> None:
     if styles["light"].keys() != styles["dark"].keys():
         fail("zed: light and dark style keys differ")
     for mode, style in styles.items():
+        colors = tokens["colors"][mode]
         syntax = tokens["syntax"][mode]
         editor = tokens["editor"][mode]
         for role, color in syntax.items():
             actual = style["syntax"].get(role, {}).get("color")
             require_color(f"zed.{mode}.{role}", actual, color + "ff")
         fields = {
-            "text.accent": tokens["colors"][mode]["text-accent"],
+            "text.accent": colors["text-accent"],
+            "text.muted": colors["muted"],
+            "text.placeholder": colors["muted-soft"],
+            "text.disabled": colors["muted-soft"],
+            "warning": colors["warning"],
+            "warning.border": colors["warning"],
+            "terminal.ansi.yellow": colors["warning"],
+            "terminal.ansi.blue": ansi_blue[mode],
+            "terminal.ansi.cyan": colors["accent-teal"],
+            "terminal.ansi.bright_blue": colors["ansi-bright-blue"],
+            "terminal.ansi.bright_cyan": colors["ansi-bright-cyan"],
             "editor.background": editor["canvas-default"],
             "editor.active_line.background": editor["line-highlight"],
             "editor.line_number": editor["line-number"],
         }
         for key, color in fields.items():
             require_color(f"zed.{mode}.{key}", style.get(key), color + "ff")
+        if style["terminal.ansi.dim_blue"].lower() == style["terminal.ansi.dim_cyan"].lower():
+            fail(f"zed.{mode}: dim blue and cyan must differ")
+        for key in ("terminal.ansi.blue", "terminal.ansi.cyan", "terminal.ansi.yellow"):
+            require_contrast(f"zed.{mode}.{key}", style[key], style["terminal.background"])
+        require_color(f"zed.{mode}.warning.background", style.get("warning.background"), colors["warning"] + "1a")
+        for surface in ("canvas-default", "line-highlight"):
+            background = composite(style["warning.background"], editor[surface])
+            require_contrast(f"zed.{mode}.warning on {surface}", style["warning"], background)
         overlays = {
             "search": (style["search.match_background"], editor["find-highlight"]),
             "selection": (style["players"][0]["selection"], editor["selection"] + "e6"),
@@ -213,6 +260,9 @@ def validate_writing_themes(tokens: dict[str, object]) -> None:
                 require_color(f"{app}.{mode}.{role}", values.get(f"--code-{role}"), syntax[role])
             if app == "typora":
                 fields = {
+                    "--muted": colors["muted"],
+                    "--muted-soft": colors["muted-soft"],
+                    "--warning": colors["warning"],
                     "--code-selection": editor["selection"],
                     "--search-select-bg-color": editor["find-match"],
                     "--search-select-text-color": editor["find-foreground"],
@@ -222,6 +272,11 @@ def validate_writing_themes(tokens: dict[str, object]) -> None:
                 }
             else:
                 fields = {
+                    "--inkshade-muted": colors["muted"],
+                    "--inkshade-muted-soft": colors["muted-soft"],
+                    "--inkshade-warning": colors["warning"],
+                    "--text-muted": colors["muted"],
+                    "--text-faint": colors["muted-soft"],
                     "--inkshade-code-bracket-bg": editor["find-match"],
                     "--inkshade-code-bracket-color": editor["find-foreground"],
                     "--text-selection": colors["text-selection"],
@@ -256,7 +311,9 @@ def validate_codex(tokens: dict[str, object]) -> None:
             require_color(f"codex.{mode}.{key}", semantic.get(key), expected[role])
 
 
-def validate_ghostty(tokens: dict[str, object]) -> None:
+def validate_ghostty(tokens: dict[str, object]) -> dict[str, str]:
+    # The editors share Ghostty's standard blue, which has no dedicated token.
+    ansi_blue = {}
     for mode in ("light", "dark"):
         path = ROOT / "themes" / "ghostty" / f"inkshade-{mode}"
         content = path.read_text(encoding="utf-8")
@@ -266,8 +323,10 @@ def validate_ghostty(tokens: dict[str, object]) -> None:
             fail(f"{path.relative_to(ROOT)}: expected one color per ANSI index 0-15")
         fields = dict(re.findall(r"^([a-z-]+)\s*=\s*(\S+)$", content, re.MULTILINE))
         colors = tokens["colors"][mode]
-        for key, role in (("background", "canvas"), ("foreground", "body"), ("cursor-color", "primary")):
+        for key, role in (("background", "canvas"), ("foreground", "body"),
+                          ("cursor-color", "text-accent"), ("cursor-text", "on-primary")):
             require_color(f"ghostty.{mode}.{key}", fields.get(key), colors[role][1:])
+        require_contrast(f"ghostty.{mode}.cursor", "#" + fields["cursor-text"], "#" + fields["cursor-color"])
         for key in ("selection-foreground", "selection-background"):
             if not re.fullmatch(r"[0-9a-fA-F]{6}", fields.get(key, "")):
                 fail(f"{path.relative_to(ROOT)}: missing or invalid {key}")
@@ -279,8 +338,16 @@ def validate_ghostty(tokens: dict[str, object]) -> None:
         for index, color in palette.items():
             if index not in (0, 7, 15):
                 require_contrast(f"ghostty.{mode}.ansi.{index}", color, colors["canvas"])
+        require_color(f"ghostty.{mode}.yellow", palette[3], colors["warning"])
+        require_color(f"ghostty.{mode}.cyan", palette[6], colors["accent-teal"])
+        if mode == "light":
+            require_color(f"ghostty.{mode}.bright-black", palette[8], colors["muted"])
         require_color(f"ghostty.{mode}.bright-blue", palette[12], colors["ansi-bright-blue"])
         require_color(f"ghostty.{mode}.bright-cyan", palette[14], colors["ansi-bright-cyan"])
+        if palette[4].lower() == palette[6].lower() or palette[12].lower() == palette[14].lower():
+            fail(f"ghostty.{mode}: blue and cyan must differ")
+        ansi_blue[mode] = palette[4]
+    return ansi_blue
 
 
 def validate_typora_names() -> None:
@@ -293,11 +360,11 @@ def main() -> None:
     tokens = load_json(TOKENS_PATH)
     validate_token_shape(tokens)
     validate_contrast(tokens)
-    validate_vscode(tokens)
-    validate_zed(tokens)
+    ansi_blue = validate_ghostty(tokens)
+    validate_vscode(tokens, ansi_blue)
+    validate_zed(tokens, ansi_blue)
     validate_writing_themes(tokens)
     validate_codex(tokens)
-    validate_ghostty(tokens)
     validate_typora_names()
 
     subprocess.run(

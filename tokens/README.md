@@ -1,64 +1,37 @@
-# Inkshade — Token 系统说明
+# Inkshade 色彩 Token
 
-## 概述
-
-`tokens.json` 是编辑器与终端主题的**单一真源（SSOT）**。所有颜色、字体、间距、圆角等设计变量只在此定义一次，再手工映射到各平台主题产物。
+所有应用主题共用一份 [`tokens.json`](tokens.json)。在其他项目中复用通用色板时，读取 `colors.light` 和 `colors.dark` 即可。两种模式各有 33 个同名字段。色值使用 `#RRGGBB`、`#RRGGBBAA` 或 CSS `rgba()` 格式。
 
 ## Token 分组
 
-| 分组 | 键 | 用途 | 消费平台 |
-|---|---|---|---|
-| `colors` | `light.*`, `dark.*` | 颜色体系：画布、UI 强调色、正文强调色、文本、表面、语义色 | Codex、Typora / Obsidian CSS、Ghostty palette、Cursor / VS Code、Zed |
-| `editor` | 五种模式的编辑器语义角色 | 工作台画布、文字、边框、焦点、选区、搜索命中和 Diff | Cursor / VS Code、Zed、Typora / Obsidian 代码块 |
-| `typography` | `font-*`, `size-*`, `weight-*` | 字体栈（PingFang SC + JetBrains Mono）和字号层级 | 各平台 font-family / font-size 声明 |
-| `spacing` | `xxs` ~ `xxl`, `section` | 间距/内边距，8px 递增体系 | padding / margin 值 |
-| `rounded` | `xs` ~ `xl`, `pill` | 圆角半径体系 | border-radius 值 |
-| `syntax` | 五种模式的语法高亮色 | 关键字、字符串、注释等 11 类 | Obsidian / Typora 代码高亮、Ghostty ANSI、Cursor / VS Code、Zed 高亮 |
-| `page` | `width`, `padding` | 编辑区页面宽度和内边距 | Typora `#write` / Obsidian `.markdown-preview-view` |
-| `components` | — | 组件级 token 引用（按钮、卡片、代码窗、引用块等） | 设计参考，不直接注入代码 |
+| 分组 | 用途 | 模式 |
+| --- | --- | --- |
+| `colors` | 画布、正文、链接、边框、强调色和状态色 | `light`、`dark` |
+| `editor` | 编辑器表面、行号、选区、搜索命中、当前行和 Diff | 五种编辑器模式 |
+| `syntax` | 关键字、字符串、注释、类型等 11 类语法高亮 | 五种编辑器模式 |
 
-## 如何新增颜色变量
+`editor` 和 `syntax` 同时提供 `light`、`dark`、`dark-dimmed`、`light-high-contrast` 和 `dark-high-contrast`。同一分组的各模式使用相同字段。
 
-1. 在 `colors.light` 和 `colors.dark` 中同步添加同名字段（颜色值可不同）
-2. 编辑器专用状态在 `editor` 五个模式中保持同名字段
-3. 如果新增语法高亮色，同时在 `syntax` 五个模式中添加
-4. 更新本文件“Token 分组”表
-5. 手工同步对应主题文件，并运行定向比对
+## 选择颜色
 
-正文链接、强调文字与主按钮背景使用 `text-accent` / `text-accent-hover`，按钮文字使用 `on-primary`。光标、焦点环和图标保留 `primary`。搜索命中与括号匹配成对使用 `find-match` 和 `find-foreground`。
+- 画布用 `canvas`，正文用 `body`，标题和重点文字用 `ink`。
+- 次级文字用 `muted`，提示与占位文字用 `muted-soft`。默认明暗模式下，`editor` 的 `foreground-muted` 和 `foreground-subtle` 分别与这两项同步。
+- 编辑器光标和焦点环用 `primary`。正文链接和主按钮背景用 `text-accent`，悬停用 `text-accent-hover`，按钮文字用 `on-primary`。
+- 警告提示与终端标准黄用 `warning`。语法高亮按 `syntax` 映射，独立于界面状态色。
+- 正文标注、临时选区和搜索结果分别用 `highlight`、`text-selection` 和 `search-hit`。
+- 代码选区用 `editor` 下的 `selection`。搜索命中背景用 `find-match`，文字用 `find-foreground`。
 
-Typora 和 Obsidian 的正文页宽取自 `page.width`（760px），窄窗口保留 92% 上限。永久标注用 `highlight`，正文临时选择用 `text-selection`，搜索结果用 `search-hit`。代码编辑区的行号与选区分别取自 `editor.*.line-number` 和 `editor.*.selection`。
+## 同步应用主题
 
-## 如何同步三平台产物
+应用直接加载各自的主题文件。修改颜色时，先更新 `tokens.json`，再手工同步受影响的主题。字体、页宽、间距和圆角由各应用的主题或设置管理。
 
-```
-# Typora —— 将 tokens.json 的值写入 CSS `:root` 变量块
-tokens.json → inkshade-light.css（Light）
-tokens.json → inkshade-dark.css（Dark）
+| 应用 | 颜色映射 |
+| --- | --- |
+| [Codex](../themes/codex/README.md) | 将明暗两套界面色与语义色分别写入两份 `.theme` 文件 |
+| [Cursor / VS Code](../themes/vscode/README.md) | 更新工作台、TextMate 和语义高亮。三个辅助主题通过 `include` 继承默认主题，只覆盖差异 |
+| [Zed](../themes/zed/README.md) | 更新 `inkshade.json` 中的 Light 和 Dark 变体 |
+| [Typora](../themes/typora/README.md) | 分别更新 `inkshade-light.css` 和 `inkshade-dark.css` |
+| [Obsidian](../themes/obsidian/README.md) | 更新 `theme.css` 的 `body` 和 `body.theme-dark` 变量 |
+| [Ghostty](../themes/ghostty/README.md) | 块状光标底色用 `text-accent`，文字用 `on-primary`。Cursor、VS Code 和 Zed 的终端标准蓝与 Ghostty 的 ANSI 4 同步 |
 
-# Obsidian —— tokens.json 的值写入 CSS `:root` / `.theme-dark` 变量块
-tokens.json → theme.css（Light + Dark 二合一）
-
-# Ghostty —— 将颜色与语法语义映射到背景、前景、光标、选区和 ANSI 16 色
-tokens.json → inkshade-light / inkshade-dark
-
-# Cursor / VS Code —— 映射到工作台、TextMate scope 与 Semantic Highlighting
-tokens.json → 默认 Light/Dark + Dark Dimmed + Light/Dark High Contrast
-
-# Codex：映射到可导入的 Light / Dark 主题分享字符串
-tokens.json → inkshade-light.theme / inkshade-dark.theme
-
-# Zed：映射到单个本地主题族中的 Light / Dark 变体
-tokens.json → themes/zed/inkshade.json
-```
-
-## 设计决策
-
-- `colors.light.primary === "#b7791f"` — Light 模式使用克制的琥珀金强调色
-- `colors.dark.primary === "#e6bf7a"` — Dark 模式提亮为柔和金色以维持对比度
-- `colors.light.canvas === "#f5f3e9"` / `colors.dark.canvas === "#2d2e2d"` — 暖象牙与暖炭灰双画布
-- 字体策略：中文 `PingFang SC` 走系统调用，代码使用 `JetBrains Mono`
-- 当前主题产物采用手工映射；修改 token 后必须同步 Codex、Typora、Obsidian、Ghostty、Cursor / VS Code 与 Zed 文件
-- `python3 scripts/validate.py` 核对主题字段映射、Codex 分享字符串、Ghostty ANSI 和 Typora 文件名。正文、按钮、搜索命中及五模式语法色在普通行和当前行上按 4.5∶1 检查。普通选区保留语法色，高对比选区使用显式前景色。
-- Cursor / VS Code 辅助主题使用原生 `include` 继承默认主题，但覆盖值仍来自 `editor` 与 `syntax`
-- 不做衬线标题，统一使用 PingFang SC
+新增字段时补齐同组的所有模式。在仓库根目录运行 `python3 scripts/validate.py` 和 `git diff --check`，再按[主题检查指南](../README.zh-CN.md#检查主题)在目标应用中核对效果。

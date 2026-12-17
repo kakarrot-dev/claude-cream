@@ -28,7 +28,7 @@ cp -R themes/obsidian/. "$THEME/"
 
 ## 设计映射
 
-- 核心色彩、排版和语法高亮来自 `tokens/tokens.json`。
+- 界面色和语法高亮来自[共享色彩 Token](../../tokens/tokens.json)。排版在 `theme.css` 中设置。
 - 阅读视图与编辑视图共享暖象牙、琥珀金和炭灰层级。
 - 侧栏、标签页、命令面板、图谱、表格与代码区均覆盖双模式。
 - 中文正文优先使用 PingFang SC，代码使用 JetBrains Mono。

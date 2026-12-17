@@ -31,7 +31,8 @@ theme = light:inkshade-light,dark:inkshade-dark
 ## 设计映射
 
 - 背景、前景、光标和主要 ANSI 颜色取自 `tokens/tokens.json`。Light 使用暖象牙背景，Dark 使用暖炭灰背景。
-- 琥珀金承担光标和强调色，青绿色承担 Cyan 语义。
+- 块状光标使用 `text-accent` 作底色，光标下的文字用 `on-primary`。
+- ANSI 3（Yellow）使用 `warning`，ANSI 6（Cyan）使用 `accent-teal`。ANSI 4（Blue）与 Cursor、VS Code 和 Zed 的集成终端保持一致。
 - ANSI 0、7、15 保留黑白层次，供背景和反显使用。两套主题均设置 [`minimum-contrast = 3`](https://ghostty.org/docs/config/reference#minimum-contrast)，由 Ghostty 动态调整低对比度文字。用户配置中的同名设置优先。
 - 推荐安装 JetBrainsMono Nerd Font Mono。
 

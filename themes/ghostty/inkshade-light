@@ -9,8 +9,8 @@ background = f5f3e9
 foreground = 403d36
 minimum-contrast = 3
 
-# 光标（琥珀金）
-cursor-color = b7791f
+# 光标（文字琥珀）
+cursor-color = 8a5a12
 cursor-text  = fff8f3
 
 # 选中区（浅金 + 暖褐文字）
@@ -28,8 +28,8 @@ palette = 0=29271d
 palette = 1=7c1b13
 # 2  Green / 成功绿
 palette = 2=4b6f3d
-# 3  Yellow / 警告琥珀
-palette = 3=8a5e16
+# 3  Yellow / 警告色
+palette = 3=984b20
 # 4  Blue
 palette = 4=375b87
 # 5  Magenta
@@ -40,7 +40,7 @@ palette = 6=2c6f75
 palette = 7=d8d2c3
 
 # 8  Bright Black / 暖灰
-palette = 8=6d675b
+palette = 8=625d52
 # 9  Bright Red / 提亮红
 palette = 9=aa4a40
 # 10 Bright Green

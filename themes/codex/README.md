@@ -1,6 +1,6 @@
 # Inkshade for Codex
 
-Codex 的 Inkshade 浅色与深色主题。界面色、字体和语义色均映射自 [`../../tokens/tokens.json`](../../tokens/tokens.json)。
+Codex 的 Inkshade 浅色与深色主题。界面色和语义色映射自[共享色彩 Token](../../tokens/tokens.json)，字体在两份 `.theme` 文件中设置。
 
 ## 导入
 

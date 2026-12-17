@@ -20,8 +20,8 @@ body {
     --inkshade-ink: #29271d;
     --inkshade-body: #403d36;
     --inkshade-body-strong: #302e28;
-    --inkshade-muted: #6d675b;
-    --inkshade-muted-soft: #8d8575;
+    --inkshade-muted: #625d52;
+    --inkshade-muted-soft: #726b5e;
     --inkshade-hairline: #d8d2c3;
     --inkshade-hairline-soft: #e5e0d4;
     --inkshade-canvas: #f5f3e9;
@@ -32,7 +32,7 @@ body {
     --inkshade-accent-teal: #2c6f75;
     --inkshade-accent-amber: #b7791f;
     --inkshade-success: #4b6f3d;
-    --inkshade-warning: #8a5e16;
+    --inkshade-warning: #984b20;
     --inkshade-error: #7c1b13;
     --inkshade-on-primary: #fff8f3;
     --inkshade-shadow-soft: 0 10px 34px -24px rgba(0, 0, 0, 0.38);
@@ -62,8 +62,8 @@ body {
     --background-modifier-active: rgba(183, 121, 31, 0.09);
 
     --text-normal: #403d36;
-    --text-muted: #6d675b;
-    --text-faint: #8d8575;
+    --text-muted: #625d52;
+    --text-faint: #726b5e;
     --text-accent: #8a5a12;
     --text-accent-hover: #70470e;
     --text-error: #7c1b13;
@@ -112,7 +112,7 @@ body {
     --h3-color: #302e28;
     --h4-color: #302e28;
     --h5-color: #403d36;
-    --h6-color: #6d675b;
+    --h6-color: #625d52;
 
     --tag-color: #8a5e16;
     --tag-background: rgba(183, 121, 31, 0.09);
@@ -133,7 +133,7 @@ body {
     --sidebar-background: #f8f7f2;
     --tab-background-active: #f5f3e9;
     --tab-background-inactive: #f8f7f2;
-    --tab-text-color: #6d675b;
+    --tab-text-color: #625d52;
     --tab-text-color-active: #29271d;
     --tab-divider-color: #d8d2c3;
 
@@ -142,19 +142,19 @@ body {
     --titlebar-text-color: #29271d;
 
     --status-bar-background: #f8f7f2;
-    --status-bar-text-color: #6d675b;
+    --status-bar-text-color: #625d52;
 
     --prompt-background: #ffffff;
     --prompt-border-color: #d8d2c3;
 
-    --icon-color: #6d675b;
+    --icon-color: #625d52;
     --icon-color-hover: #29271d;
     --icon-color-active: #b7791f;
     --icon-color-focused: #b7791f;
 
     --divider-color: #d8d2c3;
 
-    --nav-item-color: #6d675b;
+    --nav-item-color: #625d52;
     --nav-item-color-hover: #29271d;
     --nav-item-color-active: #29271d;
     --nav-item-background-hover: rgba(61, 57, 41, 0.06);
@@ -164,9 +164,9 @@ body {
     --scrollbar-thumb-bg: rgba(88, 83, 66, 0.18);
     --scrollbar-active-thumb-bg: rgba(88, 83, 66, 0.28);
 
-    --graph-text: #6d675b;
+    --graph-text: #625d52;
     --graph-line: #d8d2c3;
-    --graph-node: #6d675b;
+    --graph-node: #625d52;
     --graph-node-unresolved: #c5bdab;
     --graph-node-focused: #b7791f;
     --graph-node-tag: #2c6f75;
@@ -220,7 +220,7 @@ body.theme-dark {
     --inkshade-body: #ddd9cd;
     --inkshade-body-strong: #eeeae0;
     --inkshade-muted: #bbb6a8;
-    --inkshade-muted-soft: #8c887e;
+    --inkshade-muted-soft: #a39e93;
     --inkshade-hairline: #3d3d3a;
     --inkshade-hairline-soft: #343533;
     --inkshade-canvas: #2d2e2d;
@@ -231,7 +231,7 @@ body.theme-dark {
     --inkshade-accent-teal: #75b5bc;
     --inkshade-accent-amber: #e6bf7a;
     --inkshade-success: #9ab889;
-    --inkshade-warning: #e6bf7a;
+    --inkshade-warning: #f4a261;
     --inkshade-error: #ea928a;
     --inkshade-on-primary: #2a1e1b;
     --inkshade-shadow-floating: 0 18px 60px -30px rgba(0, 0, 0, 0.42);
@@ -255,7 +255,7 @@ body.theme-dark {
 
     --text-normal: #ddd9cd;
     --text-muted: #bbb6a8;
-    --text-faint: #8c887e;
+    --text-faint: #a39e93;
     --text-accent: #e6bf7a;
     --text-accent-hover: #f0cf92;
     --text-error: #ea928a;
